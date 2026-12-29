@@ -316,13 +316,38 @@ dialog{padding:0;border:0;background:var(--page);color:var(--ink);border-radius:
  .spSub{margin-left:10px;font-size:13px;padding:2px 9px}
  .springName br+span{display:block}.springBio{padding:14px 17px}
 }
+
+.flashPiece{display:grid;grid-template-columns:1fr 1.05fr;gap:7%;align-items:center;text-align:left;min-width:0}
+.flashFeature{margin-top:clamp(38px,5vw,66px);border-top:1px dashed #87958180;padding:clamp(38px,5vw,58px) 5% 0}
+.flashText{min-width:0}
+.flashLabel{color:#8d4358;letter-spacing:.09em;font-weight:600;font-size:14px}
+.flashText h3{font-size:clamp(23px,2.1vw,32px);line-height:1.4;margin:8px 0 16px;color:var(--ink)}
+.flashText p{color:var(--sub);white-space:pre-line;line-height:1.95}
+.flashText .note{color:#6b615d;font-size:14px;margin-top:14px}
+.flashPiece .pill{margin-top:20px}
+.flashPhoto{position:relative;display:block;overflow:hidden;border-radius:16px;cursor:zoom-in;width:100%;padding:0;box-shadow:0 5px 20px #63394212}
+.flashPhoto img{width:100%;display:block;height:auto;aspect-ratio:4/5;object-fit:contain;background:#f8f4f1}
+.flashPhoto .icon{position:absolute;bottom:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#fffdf3e8}
+.flashDetail{grid-column:1/-1;grid-template-columns:.93fr 1.25fr;gap:4%;margin-top:4px}
+.flashDetail .flashText h3{font-size:24px}
+.flashDetail .flashText p{line-height:1.8}
+@media(max-width:720px){
+ .flashPiece{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-inline:0}
+ .flashText h3{margin:4px 0 10px}
+ .flashPiece .pill{margin-top:12px;font-size:14px;padding:8px 16px}
+ .flashDetail{padding-top:10px}
+ .flashText p{line-height:1.75}
+ .flashPhoto{border-radius:12px}
+}
+#modal:has(.flashDetail)>.close{position:sticky;top:9px;margin:0 9px -40px auto}
+#modal:has(.flashDetail) .yueCase{padding-bottom:72px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <dialog id="modal"></dialog>
 <div id="msg" class="toast" role="status"></div>
-<script type="application/json" id="seed">{"version":1,"readonly":true,"key":"island-presentation","author":"刘苗","name":"刘苗的奇想岛","english":"Miao’s Little World","intro":"你好，我是刘苗，一名 IP 设计师与插画师。\n我从文化与日常中提炼灵感，创造有故事的角色。","story":"在云朵和河流之间，有一座收藏心愿的小岛。\n\n清晨，心愿小天使收下孩子们的愿望。来自麦洲岛的麦小七把它们藏进晒暖的麦穗里。路过泉眼，叮咚给每个心愿留下一声清响。到了傍晚，乔乔穿过桥，把这一天的心意送到对岸。\n\n我把不同项目里的角色，想象成偶尔会在岛上相遇的朋友。","about":"我是刘苗，视觉传达设计专业出身，专注品牌 IP 创意、角色设定、插画与文创产品开发。我喜欢从文化背景和事物本身提炼核心创意，找到一个让人记得住的形象。","email":"","photo":"assets/art-1.png","cover":"assets/art-2.webp","coverDemo":true,"methods":["从院徽中的木棉花，到武汉的桥，我寻找能代表品牌的视觉特征，再把它们变成角色的轮廓和细节。","从一个小动作开始，想象角色如何回应身边的人，让性格、情感和故事彼此呼应。","把角色带到盲盒、胸针、绘本与真实空间里，跟进打样和制作，保留最有辨识度的细节。"],"cards":[{"name":"心愿小天使","theme":"守护","client":"重庆儿童医院","idea":"从院门口孩子托起鸽子的雕塑出发，我提出「生命之翼」的概念。左翼代表医疗守护，右翼代表人文关怀。","story":"有些心愿小到听不见。小天使把翅膀弯成一个小屋，等孩子慢慢说完。","colors":["#B4DCFB","#588DCF","#FFEDC9","#FFCD48","#F49887"],"src":"assets/art-3.webp","demo":true,"draft":true,"more":[]},{"name":"麦小七","theme":"温暖","client":"东莞市第七人民医院","idea":"我从麦洲岛的名字里取出一个「麦」字，把麦穗变成麦小七头顶的一撮小芽。额头上的三粒麦子呼应头顶的轮廓，胸前的绿色数字 7 则把它和医院的名字连在一起。","story":"麦小七来自麦洲岛，是岛上的吉祥物。它把一颗红心抱在怀里，歪着头，朝你眨眨眼。\n「今天的心情，想和我说说吗？」","colors":["#FFE572","#FFFAEE","#C8EB60","#40B549","#FF694E"],"src":"assets/art-4.webp","demo":true,"draft":false,"more":[{"src":"assets/art-5.webp","caption":"心灵疗愈师 · 角色插画","demo":true},{"type":"pack","src":"assets/art-6.webp","caption":"麦小七系列盲盒 · 单盒包装与整套陈列","demo":true}],"project":"mai"},{"name":"叮咚","theme":"疗愈","client":"荆门市妇幼保健院","idea":"荆门的龙泉、蒙泉、惠泉和顺泉，孕育了泉水精灵叮咚。我从「泉」字的象形写法里提取轮廓，把向下流动的水线画成长长的手臂，让叮咚挥手时也有了水流的弧度。","story":"叮咚能感知情绪，也能用泉水滋润万物。它活泼好动，喜欢奔跑，喜欢传统文化，最爱和小朋友一起玩。","colors":["#9FE8F1","#237BA3","#D5ED83","#F7D463","#F7FDFF"],"src":"assets/art-7.webp","demo":true,"draft":false,"more":[{"slot":1,"src":"assets/art-8.webp","caption":"角色三视图与配色","demo":true},{"slot":4,"src":"assets/art-9.webp","caption":"向上 · 三维动作设计","demo":true}],"project":"spring","role":"IP 主案设计师","slogan":"泉涌生机，美好同源","detail":"胸前的一滴水、脚边起伏的波纹，都呼应着「生命之源」。头顶涌出的泉水从嫩绿过渡到浅黄，里面藏着五彩斑斓的记忆。"},{"name":"乔乔","theme":"地域文化","client":"武汉血液中心","idea":"最美的桥，是连接生命的桥。武汉的桥连接两岸，献血连接人与人。我把桥与黄鹤楼的轮廓融入角色设计。","story":"乔乔喜欢在日落前穿过长桥。信封里装着一声谢谢，要送给一位从未见面的朋友。","colors":["#FAD2C8","#FE998C","#CE4C4F","#E7AD63","#816586"],"src":"assets/art-10.webp","demo":true,"draft":true,"more":[]},{"project":"yue","name":"悦悦康康","theme":"陪伴","client":"广东省妇幼保健院","role":"IP 主案设计师兼项目经理","period":"2023.01 – 2025.06","idea":"院方希望保留熊猫。怎样让人一眼认出这是广东省妇幼的熊猫？我在院徽里找到了答案。环抱母婴的木棉花，既是广州的印记，也传递着守护的含义。","story":"我把木棉花的花瓣轮廓和色彩融入熊猫的耳朵与眼周斑纹。孩子先看见熟悉的熊猫，再从它的脸上认出院徽里的花。","scope":"我负责角色和文创设计，协调院方、插画与动画制作人员、三维设计师和供应商。项目从形象升级延伸到绘本、动画与院内空间，我还跟进了系列盲盒、胸针和喜仔饼的打样与量产。","colors":["#EE5138","#FF9966","#FFE4BD","#A3DADE","#44393A"],"src":"assets/art-11.webp","demo":true,"draft":false,"more":[]}],"goods":[{"project":"mai","name":"麦小七 · 系列盲盒","desc":"从抱着红心的「心灵疗愈师」到拿起画笔的「艺术疗愈师」，我用七个造型讲述麦小七在麦洲岛的日常。换了衣服和道具，头顶那一穗麦子，依然让人一眼就能认出它。","src":"assets/art-12.webp","demo":true,"more":[]}],"filmRev":1,"movies":[{"name":"心愿小天使","desc":"从重庆医科大学附属儿童医院的雕塑出发，小天使在白鸽身旁苏醒，展开粉蓝色的翅膀，飞到孩子们身边。片尾展示了从角色形象延伸出的书签、玩偶和挂件。","demo":false,"src":"wish-angel.mp4","more":[],"poster":"assets/art-13.jpeg"}],"maiRev":1,"caseRev":1,"springRev":1,"avatarRev":1,"portrait":true}</script>
+<script type="application/json" id="seed">{"version":1,"readonly":true,"key":"island-presentation","author":"刘苗","name":"刘苗的奇想岛","english":"Miao’s Little World","intro":"你好，我是刘苗，一名 IP 设计师与插画师。\n我从文化与日常中提炼灵感，创造有故事的角色。","story":"在云朵和河流之间，有一座收藏心愿的小岛。\n\n清晨，心愿小天使收下孩子们的愿望。来自麦洲岛的麦小七把它们藏进晒暖的麦穗里。路过泉眼，叮咚给每个心愿留下一声清响。到了傍晚，乔乔穿过桥，把这一天的心意送到对岸。\n\n我把不同项目里的角色，想象成偶尔会在岛上相遇的朋友。","about":"我是刘苗，视觉传达设计专业出身，专注品牌 IP 创意、角色设定、插画与文创产品开发。我喜欢从文化背景和事物本身提炼核心创意，找到一个让人记得住的形象。","email":"","photo":"assets/art-1.png","cover":"assets/art-2.webp","coverDemo":true,"methods":["从院徽中的木棉花，到武汉的桥，我寻找能代表品牌的视觉特征，再把它们变成角色的轮廓和细节。","从一个小动作开始，想象角色如何回应身边的人，让性格、情感和故事彼此呼应。","把角色带到盲盒、胸针、绘本与真实空间里，跟进打样和制作，保留最有辨识度的细节。"],"cards":[{"name":"心愿小天使","theme":"守护","client":"重庆儿童医院","idea":"从院门口孩子托起鸽子的雕塑出发，我提出「生命之翼」的概念。左翼代表医疗守护，右翼代表人文关怀。","story":"有些心愿小到听不见。小天使把翅膀弯成一个小屋，等孩子慢慢说完。","colors":["#B4DCFB","#588DCF","#FFEDC9","#FFCD48","#F49887"],"src":"assets/art-3.webp","demo":true,"draft":true,"more":[]},{"name":"麦小七","theme":"温暖","client":"东莞市第七人民医院","idea":"我从麦洲岛的名字里取出一个「麦」字，把麦穗变成麦小七头顶的一撮小芽。额头上的三粒麦子呼应头顶的轮廓，胸前的绿色数字 7 则把它和医院的名字连在一起。","story":"麦小七来自麦洲岛，是岛上的吉祥物。它把一颗红心抱在怀里，歪着头，朝你眨眨眼。\n「今天的心情，想和我说说吗？」","colors":["#FFE572","#FFFAEE","#C8EB60","#40B549","#FF694E"],"src":"assets/art-4.webp","demo":true,"draft":false,"more":[{"src":"assets/art-5.webp","caption":"心灵疗愈师 · 角色插画","demo":true},{"type":"pack","src":"assets/art-6.webp","caption":"麦小七系列盲盒 · 单盒包装与整套陈列","demo":true}],"project":"mai"},{"name":"叮咚","theme":"疗愈","client":"荆门市妇幼保健院","idea":"荆门的龙泉、蒙泉、惠泉和顺泉，孕育了泉水精灵叮咚。我从「泉」字的象形写法里提取轮廓，把向下流动的水线画成长长的手臂，让叮咚挥手时也有了水流的弧度。","story":"叮咚能感知情绪，也能用泉水滋润万物。它活泼好动，喜欢奔跑，喜欢传统文化，最爱和小朋友一起玩。","colors":["#9FE8F1","#237BA3","#D5ED83","#F7D463","#F7FDFF"],"src":"assets/art-7.webp","demo":true,"draft":false,"more":[{"slot":1,"src":"assets/art-8.webp","caption":"角色三视图与配色","demo":true},{"slot":4,"src":"assets/art-9.webp","caption":"向上 · 三维动作设计","demo":true}],"project":"spring","role":"IP 主案设计师","slogan":"泉涌生机，美好同源","detail":"胸前的一滴水、脚边起伏的波纹，都呼应着「生命之源」。头顶涌出的泉水从嫩绿过渡到浅黄，里面藏着五彩斑斓的记忆。"},{"name":"乔乔","theme":"地域文化","client":"武汉血液中心","idea":"最美的桥，是连接生命的桥。武汉的桥连接两岸，献血连接人与人。我把桥与黄鹤楼的轮廓融入角色设计。","story":"乔乔喜欢在日落前穿过长桥。信封里装着一声谢谢，要送给一位从未见面的朋友。","colors":["#FAD2C8","#FE998C","#CE4C4F","#E7AD63","#816586"],"src":"assets/art-10.webp","demo":true,"draft":true,"more":[]},{"project":"yue","name":"悦悦康康","theme":"陪伴","client":"广东省妇幼保健院","role":"IP 主案设计师兼项目经理","period":"2023.01 – 2025.06","idea":"院方希望保留熊猫。怎样让人一眼认出这是广东省妇幼的熊猫？我在院徽里找到了答案。环抱母婴的木棉花，既是广州的印记，也传递着守护的含义。","story":"我把木棉花的花瓣轮廓和色彩融入熊猫的耳朵与眼周斑纹。孩子先看见熟悉的熊猫，再从它的脸上认出院徽里的花。","scope":"我负责角色和文创设计，协调院方、插画与动画制作人员、三维设计师和供应商。项目从形象升级延伸到绘本、动画与院内空间，我还跟进了系列盲盒、胸针和喜仔饼的打样与量产。","colors":["#EE5138","#FF9966","#FFE4BD","#A3DADE","#44393A"],"src":"assets/art-11.webp","demo":true,"draft":false,"more":[{"type":"xiaoyue","caption":"小悦医生系列闪卡","src":"assets/xiaoyue-flashcards.webp","demo":true,"intro":"小悦医生举起盾牌挡住病毒，抱着篮球跑上球场，到了晚上就盖好被子睡觉。系列包含一张角色卡和五张健康主题卡，把合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手画成孩子熟悉的场景。"}]}],"goods":[{"project":"mai","name":"麦小七 · 系列盲盒","desc":"从抱着红心的「心灵疗愈师」到拿起画笔的「艺术疗愈师」，我用七个造型讲述麦小七在麦洲岛的日常。换了衣服和道具，头顶那一穗麦子，依然让人一眼就能认出它。","src":"assets/art-12.webp","demo":true,"more":[]}],"filmRev":1,"movies":[{"name":"心愿小天使","desc":"从重庆医科大学附属儿童医院的雕塑出发，小天使在白鸽身旁苏醒，展开粉蓝色的翅膀，飞到孩子们身边。片尾展示了从角色形象延伸出的书签、玩偶和挂件。","demo":false,"src":"wish-angel.mp4","more":[],"poster":"assets/art-13.jpeg"}],"maiRev":1,"caseRev":1,"springRev":1,"flashRev":1,"avatarRev":1,"portrait":true}</script>
 <script>'use strict';
 const $=id=>document.getElementById(id), root=$('app'), dlg=$('modal'), initial=JSON.parse($('seed').textContent)
 let d=initial, palette=false, busy=false, noticeTimer, observer, db, draft, selection, dirty=false, persisted=true, reading=0
@@ -374,6 +399,26 @@ function springCase(c,i){
 function mood(){
 return '<div class="bar">'+heading('角色情绪板','Mood Board')+'<div class="switcher">'+btn('cards',icon('grid')+'角色','row '+(!palette?'on':''))+btn('pal',icon('colors')+'色彩','row '+(palette?'on':''))+'</div></div><div class="boards'+(d.cards.length===5?' five':'')+'">'+d.cards.map((c,i)=>'<button class="board'+(c.project==='yue'?' yueTile':c.project==='spring'?' springTile':'')+'" data-a="card:'+i+'" '+vstyle(i)+'>'+(palette?'<div class="pal">'+c.colors.map(v=>'<i style="background:'+v+'"><em>'+v+'</em></i>').join('')+'</div>':img(c.src,c.name))+'<div class="bar caption"><b>'+esc(c.name)+'</b><span>'+esc(c.theme)+'</span></div></button>').join('')+'</div>'+(d.cards.some(c=>c.demo||c.draft)?tag('本区含示意插画与故事，点击角色查看设定。'):'')
 }
+function flashPanel(i,j,detail=false){
+ const c=d.cards[i], m=c.more[j]
+ const title=esc(m.caption||'小悦医生系列闪卡')
+ const text=esc(m.intro||'')
+ const credit=m.demo?tag('AI 预览图，参考原作生成'):''
+ const action=detail?(d.readonly?'':btn('pack:'+i+':'+j,icon('pen')+'更换闪卡原图','pill line')):btn('card:'+i,'查看'+esc(c.name)+'项目','pill line')
+ const label=detail?'文创衍生 · 06 款':esc(c.name)+'　/　健康科普文创'
+ return '<article class="flashPiece '+(detail?'flashDetail':'flashFeature')+'"'+(detail?' id="xiaoyue-flashcards"':'')+'><div class="flashText"><div class="flashLabel">'+label+'</div><h3>'+title+'</h3><p>'+text+'</p>'+credit+action+'</div><button type="button" class="flashPhoto" aria-label="放大'+title+'" data-a="zoom:cards:'+i+':'+j+'">'+img(m.src,'小悦医生系列闪卡，包含小悦医生、合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手')+'<span class="icon">'+icon('zoom')+'</span></button></article>'
+}
+function flashFeature(){
+ const i=d.cards.findIndex(c=>c.project==='yue')
+ if(i<0)return ''
+ const j=d.cards[i].more.findIndex(m=>m.type==='xiaoyue')
+ return j<0?'':flashPanel(i,j)
+}
+function scrollFlash(){
+ const section=dlg.querySelector('.flashDetail')
+ if(section)dlg.scrollTo({top:section.getBoundingClientRect().top-dlg.getBoundingClientRect().top+dlg.scrollTop-28,behavior:'instant'})
+}
+
 function yueCase(c,i){
  const preview=c.demo?tag('木棉花灵感图 · AI 生成'):''
  const credits=[c.role,c.period].filter(Boolean).map(esc).join('<br>')
@@ -382,6 +427,7 @@ function yueCase(c,i){
 }
 function extras(k,i){
  return '<div class="extras">'+dataRef(k,i).more.map((m,j)=>{
+ if(m.type==='xiaoyue')return flashPanel(i,j,true)
  const pack=m.type==='pack'
  const replace=pack&&!d.readonly?btn('pack:'+i+':'+j,icon('pen')+'更换包装原图','pill line'):''
  return '<figure class="extra'+(pack?' package':'')+'"><button aria-label="放大'+esc(m.caption||'图片')+'" data-a="zoom:'+k+':'+i+':'+j+'">'+img(m.src,m.caption)+'<span class="icon">'+icon('zoom')+'</span></button><figcaption>'+esc(m.caption)+(m.demo?(pack?' · AI 预览图，包装文字与标志以原稿为准':' · AI 预览图'):'')+'</figcaption>'+replace+'</figure>'
@@ -402,7 +448,7 @@ return d[k].map((a,i)=>'<article'+(a.project==='mai'?' class="maiGoods" id="mai-
 }
 function render(){
 document.title=d.name+' · IP 设计作品集'
-root.innerHTML=header()+'<main><section id="home" class="hero '+(!d.coverDemo?'user':'')+'"><img class="heroPic" alt="'+esc(d.name)+(d.coverDemo?' · AI 插画示例':'')+'" src="'+d.cover+'"><div class="wrap"><div class="intro"><div class="english">'+star+esc(d.english)+'</div><h1 class="'+(Array.from(d.name).length>7?'long':'')+'">'+esc(d.name)+'<svg aria-hidden="true" class="streak" viewBox="0 0 320 26"><path d="M5 21Q160-12 313 10Q225 7 19 24Z" fill="#f5b545"/><path d="M50 24Q161 9 291 13" fill="none" stroke="#ffc553" stroke-width="3"/></svg></h1><p>'+esc(d.intro)+'</p><div class="row"><a class="pill" href="#mood">'+icon('compass')+'探索角色</a>'+btn('story',icon('book')+'世界观手记','link')+'</div></div></div></section><section class="section mood wrap" id="mood">'+mood()+'</section><section class="section" id="goods"><div class="wrap works">'+heading('文创衍生设计','Merchandise',star)+works('goods')+'</div></section><section id="film" class="section works wrap">'+heading('IP 动画','Animation',flower)+works('movies')+'</section><section id="about"><div class="wrap">'+authorAvatar()+'<h2>关于我</h2><p>'+esc(d.about)+'</p><div class="methods">'+d.methods.map((v,i)=>'<div><h3>'+['IP 原创设计','IP 世界观构建','IP 商业化开发'][i]+'</h3><p>'+esc(v)+'</p></div>').join('')+'</div>'+(d.email?'<a href="mailto:'+esc(d.email)+'" class="pill mail">'+icon('mail')+esc(d.email)+'</a>':'')+'</div></section></main><footer><div class="bar wrap"><div>'+esc(d.author)+'　/　IP 设计作品集</div>'+(d.coverDemo||d.cards.some(x=>x.demo||x.draft)||[...d.goods,...d.movies].some(x=>x.demo)?'<span class="note">页面含示例素材，非项目原作</span>':'')+'<a href="#home">回到首页</a></div></footer>'
+root.innerHTML=header()+'<main><section id="home" class="hero '+(!d.coverDemo?'user':'')+'"><img class="heroPic" alt="'+esc(d.name)+(d.coverDemo?' · AI 插画示例':'')+'" src="'+d.cover+'"><div class="wrap"><div class="intro"><div class="english">'+star+esc(d.english)+'</div><h1 class="'+(Array.from(d.name).length>7?'long':'')+'">'+esc(d.name)+'<svg aria-hidden="true" class="streak" viewBox="0 0 320 26"><path d="M5 21Q160-12 313 10Q225 7 19 24Z" fill="#f5b545"/><path d="M50 24Q161 9 291 13" fill="none" stroke="#ffc553" stroke-width="3"/></svg></h1><p>'+esc(d.intro)+'</p><div class="row"><a class="pill" href="#mood">'+icon('compass')+'探索角色</a>'+btn('story',icon('book')+'世界观手记','link')+'</div></div></div></section><section class="section mood wrap" id="mood">'+mood()+'</section><section class="section" id="goods"><div class="wrap works">'+heading('文创衍生设计','Merchandise',star)+works('goods')+flashFeature()+'</div></section><section id="film" class="section works wrap">'+heading('IP 动画','Animation',flower)+works('movies')+'</section><section id="about"><div class="wrap">'+authorAvatar()+'<h2>关于我</h2><p>'+esc(d.about)+'</p><div class="methods">'+d.methods.map((v,i)=>'<div><h3>'+['IP 原创设计','IP 世界观构建','IP 商业化开发'][i]+'</h3><p>'+esc(v)+'</p></div>').join('')+'</div>'+(d.email?'<a href="mailto:'+esc(d.email)+'" class="pill mail">'+icon('mail')+esc(d.email)+'</a>':'')+'</div></section></main><footer><div class="bar wrap"><div>'+esc(d.author)+'　/　IP 设计作品集</div>'+(d.coverDemo||d.cards.some(x=>x.demo||x.draft)||[...d.goods,...d.movies].some(x=>x.demo)?'<span class="note">页面含示例素材，非项目原作</span>':'')+'<a href="#home">回到首页</a></div></footer>'
 document.querySelectorAll('.film').forEach(x=>{x.pauseAnimations();x.setCurrentTime(0)})
 spy()
 }
@@ -420,7 +466,7 @@ if(c.project==='yue')return show('','<div class="pad yueCase" '+vstyle(i)+'>'+yu
 show('', '<div class="pad'+(c.project==='mai'?' maiCase':'')+'" '+vstyle(i)+'><div class="detail"><div><button class="mainimg" data-a="zoom:cards:'+i+'">'+img(c.src,c.name)+'</button><div class="swatches">'+c.colors.map(v=>'<i title="'+v+'" style="background:'+v+'"></i>').join('')+'</div>'+tag([c.demo?(c.project==='mai'?'AI 预览图 · 参考原作生成':demo):'',c.draft?'含示例设定':''].filter(Boolean).join(' · '))+'</div><div class="copy"><div class="tag">'+esc(c.theme)+(c.client?'　/　'+esc(c.client):'')+'</div><h2>'+esc(c.name)+'</h2>'+(c.idea?'<h3>创意来源</h3><p>'+esc(c.idea)+'</p>':'')+(c.story?'<h3>角色故事</h3><p>'+esc(c.story)+'</p>':'')+'</div></div>'+(c.project==='mai'?maiConcept():'')+extras('cards',i)+(c.project==='mai'?maiLinks(c):'')+'<div class="dnav">'+d.cards.map((x,j)=>btn('card:'+j,esc(x.name),j===i?'current':'')).join('')+'</div></div>')
 }
 function zoom(k,i,j){
-const m=dataRef(k,i),l=document.createElement('dialog');l.className='light';document.body.appendChild(l);l.innerHTML=img(j===undefined?m.src:m.more[j].src,m.name)+'<button class="close icon" aria-label="关闭大图">'+icon('close')+'</button>';l.onclick=()=>l.close();l.onclose=()=>l.remove();l.showModal()
+const m=dataRef(k,i),l=document.createElement('dialog');l.className='light';document.body.appendChild(l);l.innerHTML=img(j===undefined?m.src:m.more[j].src,j===undefined?m.name:m.more[j].caption||m.name)+'<button class="close icon" aria-label="关闭大图">'+icon('close')+'</button>';l.onclick=()=>l.close();l.onclose=()=>l.remove();l.showModal()
 }
 function note(t){clearTimeout(noticeTimer);$('msg').textContent=t;$('msg').style.display='block';noticeTimer=setTimeout(()=>$('msg').style.display='none',3400)}
 function hide(){if(busy||reading)return;if(dirty&&!confirm('放弃本次尚未保存的修改？'))return;dirty=false;dlg.close();dlg.innerHTML=''}
@@ -445,7 +491,10 @@ if(a==='story'){show('', '<article class="story pad">'+img(d.cover,d.name)+'<h2>
 })
 
 function init(){
-render();if(location.hash==='#dingdong'){
+render();if(location.hash==='#xiaoyue-flashcards'){
+  const i=d.cards.findIndex(c=>c.project==='yue')
+  if(i>=0){$('goods').scrollIntoView({behavior:'instant'});card(i);scrollFlash()}
+}else if(location.hash==='#dingdong'){
   const i=d.cards.findIndex(c=>c.project==='spring'||c.name==='叮咚')
   if(i>=0){$('mood').scrollIntoView({behavior:'instant'});card(i)}
 }else if(['#maixiaoqi','#mai-package','#yueyue-kangkang'].includes(location.hash)){
