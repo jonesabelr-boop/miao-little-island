@@ -523,13 +523,22 @@ dialog{padding:0;border:0;background:var(--page);color:var(--ink);border-radius:
  .exTabs button{padding:7px 1px;background:#f3eee2}
  .exTabs button[aria-pressed=true]{background:var(--green)}
 }
+
+.board.yueTile img{object-fit:contain;background:linear-gradient(#fff 0% 18%,#fff1f6 38%,#ffe2db)}
+.yueCase .detail .mainimg{padding:0;background:white}
+.yueCase .mainimg img{aspect-ratio:16/9;object-fit:contain}
+.moonGift .flashLabel{color:#9d4a12}
+.moonGift .flashPhoto{width:min(100%,430px);margin-inline:auto;background:#fff3d7}
+.moonGift .flashPhoto img{aspect-ratio:2/3;background:#fff3d7}
+.moonGift.flashDetail{grid-template-columns:1fr 1.1fr;gap:6%}
+.moonGift .flashPhoto .icon{bottom:10px;right:10px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <dialog id="modal"></dialog>
 <div id="msg" class="toast" role="status"></div>
-<script type="application/json" id="seed">{"version":1,"readonly":true,"key":"island-presentation","author":"刘苗","name":"刘苗的奇想岛","english":"Miao’s Little World","intro":"你好，我是刘苗，一名 IP 设计师与插画师。\n我从文化与日常中提炼灵感，创造有故事的角色。","story":"在云朵和河流之间，有一座收藏心愿的小岛。\n\n清晨，心愿小天使收下孩子们的愿望。来自麦洲岛的麦小七把它们藏进晒暖的麦穗里。路过泉眼，叮咚给每个心愿留下一声清响。到了傍晚，乔乔穿过桥，把这一天的心意送到对岸。\n\n我把不同项目里的角色，想象成偶尔会在岛上相遇的朋友。","about":"我是刘苗，视觉传达设计专业出身，专注品牌 IP 创意、角色设定、插画与文创产品开发。我喜欢从文化背景和事物本身提炼核心创意，找到一个让人记得住的形象。","email":"","photo":"assets/art-1.png","cover":"assets/art-2.webp","coverDemo":true,"methods":["从院徽中的木棉花，到武汉的桥，我寻找能代表品牌的视觉特征，再把它们变成角色的轮廓和细节。","从一个小动作开始，想象角色如何回应身边的人，让性格、情感和故事彼此呼应。","把角色带到盲盒、胸针、绘本与真实空间里，跟进打样和制作，保留最有辨识度的细节。"],"cards":[{"name":"心愿小天使","theme":"守护","client":"重庆医科大学附属儿童医院","idea":"儿童医院门前，有一座孩子托举白鸽的雕塑。几十年来，几代孩子都从它身边走过。我想让这位老朋友从石座上飞下来，陪孩子走进医院。","story":"我把托举白鸽时展开的双臂延伸成一对蓝粉色翅膀。小天使张开双手，露出白衣袖口的双色纹样，像是正要给孩子一个拥抱。","colors":["#0986B5","#D05B98","#090304","#F6DED5"],"src":"assets/art-3.webp","demo":true,"draft":false,"more":[{"type":"angelboard","src":"assets/wish-angel-board.webp","demo":true,"caption":"雕塑原型、角色多视图与文创应用"}],"project":"angel","scope":"小天使戴上花叶头冠、穿上蜜蜂装，也会托着下巴发呆。我把托腮的动作画在帆布包上，让一排不同造型的小天使绕着渔夫帽的帽檐飞一圈。"},{"name":"麦小七","theme":"温暖","client":"东莞市第七人民医院","idea":"我从麦洲岛的名字里取出一个「麦」字，把麦穗变成麦小七头顶的一撮小芽。额头上的三粒麦子呼应头顶的轮廓，胸前的绿色数字 7 则把它和医院的名字连在一起。","story":"麦小七来自麦洲岛，是岛上的吉祥物。它把一颗红心抱在怀里，歪着头，朝你眨眨眼。\n「今天的心情，想和我说说吗？」","colors":["#FFE572","#FFFAEE","#C8EB60","#40B549","#FF694E"],"src":"assets/art-4.webp","demo":true,"draft":false,"more":[{"src":"assets/art-5.webp","caption":"心灵疗愈师 · 角色插画","demo":true},{"type":"pack","src":"assets/art-6.webp","caption":"麦小七系列盲盒 · 单盒包装与整套陈列","demo":true}],"project":"mai"},{"name":"叮咚","theme":"疗愈","client":"荆门市妇幼保健院","idea":"荆门的龙泉、蒙泉、惠泉和顺泉，孕育了泉水精灵叮咚。我从「泉」字的象形写法里提取轮廓，把向下流动的水线画成长长的手臂，让叮咚挥手时也有了水流的弧度。","story":"叮咚能感知情绪，也能用泉水滋润万物。它活泼好动，喜欢奔跑，喜欢传统文化，最爱和小朋友一起玩。","colors":["#9FE8F1","#237BA3","#D5ED83","#F7D463","#F7FDFF"],"src":"assets/art-7.webp","demo":true,"draft":false,"more":[{"slot":1,"src":"assets/art-8.webp","caption":"角色三视图与配色","demo":true},{"slot":4,"src":"assets/art-9.webp","caption":"向上 · 三维动作设计","demo":true},{"galleryKey":"views","caption":"角色四视图","category":"角色设定","src":"assets/dingdong-views.webp","demo":true},{"galleryKey":"flower","caption":"泉水叮咚 · 风车花","category":"主题插画","src":"assets/dingdong-flower.webp","demo":true},{"galleryKey":"elephants","caption":"和小象一起玩水","category":"主题插画","src":"assets/dingdong-elephants.webp","demo":true},{"galleryKey":"message","caption":"泉涌生机，美好同源 · 举牌摆件","category":"文创设计","src":"assets/dingdong-message.webp","demo":true},{"galleryKey":"profile","caption":"你好，我是叮咚","category":"角色设定","src":"assets/dingdong-profile.webp","demo":true},{"galleryKey":"pose","caption":"倒立的叮咚","category":"表情与动作","src":"assets/dingdong-pose.webp","demo":true}],"project":"spring","role":"IP 主案设计师","slogan":"泉涌生机，美好同源","detail":"胸前的一滴水、脚边起伏的波纹，都呼应着「生命之源」。头顶涌出的泉水从嫩绿过渡到浅黄，里面藏着五彩斑斓的记忆。"},{"name":"乔乔","theme":"地域文化","client":"武汉血液中心","idea":"在武汉，一座桥连起长江两岸。一次无偿献血，也能让两个素未谋面的人有了联系。我把这份联系画成了乔哥和乔妹牵在一起的手。","story":"我用连帽衫和背带裙区分乔哥与乔妹，再用相同的红色和胸前的白色血滴，让人一眼认出他们来自武汉血液中心。","colors":["#FBE0DD","#F48483","#CD3026","#F5FAFD","#433F44"],"src":"assets/art-10.webp","demo":false,"draft":false,"more":[],"project":"qiao"},{"project":"yue","name":"悦悦康康","theme":"陪伴","client":"广东省妇幼保健院","role":"IP 主案设计师兼项目经理","period":"2023.01 – 2025.06","idea":"院方希望保留熊猫。怎样让人一眼认出这是广东省妇幼的熊猫？我在院徽里找到了答案。环抱母婴的木棉花，既是广州的印记，也传递着守护的含义。","story":"我把木棉花的花瓣轮廓和色彩融入熊猫的耳朵与眼周斑纹。孩子先看见熟悉的熊猫，再从它的脸上认出院徽里的花。","scope":"我负责角色和文创设计，协调院方、插画与动画制作人员、三维设计师和供应商。项目从形象升级延伸到绘本、动画与院内空间，我还跟进了系列盲盒、胸针和喜仔饼的打样与量产。","colors":["#EE5138","#FF9966","#FFE4BD","#A3DADE","#44393A"],"src":"assets/art-11.webp","demo":true,"draft":false,"more":[{"type":"xiaoyue","caption":"小悦医生系列闪卡","src":"assets/xiaoyue-flashcards.webp","demo":true,"intro":"小悦医生举起盾牌挡住病毒，抱着篮球跑上球场，到了晚上就盖好被子睡觉。系列包含一张角色卡和五张健康主题卡，把合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手画成孩子熟悉的场景。"},{"type":"yuebox","caption":"悦康好礼系列盲盒","src":"assets/yuekang-blindbox.webp","demo":true,"intro":"我保留了悦悦和康康的星星眼和花瓣眼圈，用球拍、足球和戏服，给每个造型安排一个小故事。到了婚礼主题，两只熊猫穿上礼服，一起站进玫瑰花窗里，把「百年好合」的祝福装进双人礼盒。"}]}],"goods":[{"project":"mai","name":"麦小七 · 系列盲盒","desc":"从抱着红心的「心灵疗愈师」到拿起画笔的「艺术疗愈师」，我用七个造型讲述麦小七在麦洲岛的日常。换了衣服和道具，头顶那一穗麦子，依然让人一眼就能认出它。","src":"assets/art-12.webp?v=meadow1","demo":true,"more":[]}],"filmRev":1,"movies":[{"name":"心愿小天使","desc":"从重庆医科大学附属儿童医院的雕塑出发，小天使在白鸽身旁苏醒，展开粉蓝色的翅膀，飞到孩子们身边。片尾展示了从角色形象延伸出的书签、玩偶和挂件。","demo":false,"src":"wish-angel.mp4","more":[],"poster":"assets/art-13.jpeg"},{"project":"qiao","name":"乔乔","desc":"武汉血液中心 IP 动画。跟着乔哥和乔妹走过武汉的桥，认识献血者和志愿者，再到故事书和文创产品里找一找他们的身影。","src":"qiaoqiao.mp4","duration":"01:24","demo":false,"more":[],"poster":"assets/art-14.jpeg"}],"maiRev":1,"maiBoxRev":1,"caseRev":1,"springRev":1,"flashRev":1,"boxRev":1,"angelRev":1,"galleryRev":1,"qiaoRev":1,"ending":"assets/island-reading.webp","bannerRev":1,"endingDemo":true,"contactQR":"assets/contact-qr.png","galleryContactRev":1,"extensionFrames":[{"project":"angel","frameId":"wish","caption":"小天使飞过医院庭院","src":"assets/gallery-wish.jpeg"},{"project":"qiao","frameId":"book","caption":"乔哥与乔妹 · 故事绘本","src":"assets/gallery-book.jpeg"},{"project":"qiao","frameId":"gifts","caption":"乔乔 · 文创礼品","src":"assets/gallery-gifts.jpeg"}],"avatarRev":1,"portrait":true}</script>
+<script type="application/json" id="seed">{"version":1,"readonly":true,"key":"island-presentation","author":"刘苗","name":"刘苗的奇想岛","english":"Miao’s Little World","intro":"你好，我是刘苗，一名 IP 设计师与插画师。\n我从文化与日常中提炼灵感，创造有故事的角色。","story":"在云朵和河流之间，有一座收藏心愿的小岛。\n\n清晨，心愿小天使收下孩子们的愿望。来自麦洲岛的麦小七把它们藏进晒暖的麦穗里。路过泉眼，叮咚给每个心愿留下一声清响。到了傍晚，乔乔穿过桥，把这一天的心意送到对岸。\n\n我把不同项目里的角色，想象成偶尔会在岛上相遇的朋友。","about":"我是刘苗，视觉传达设计专业出身，专注品牌 IP 创意、角色设定、插画与文创产品开发。我喜欢从文化背景和事物本身提炼核心创意，找到一个让人记得住的形象。","email":"","photo":"assets/art-1.png","cover":"assets/art-2.webp","coverDemo":true,"methods":["从院徽中的木棉花，到武汉的桥，我寻找能代表品牌的视觉特征，再把它们变成角色的轮廓和细节。","从一个小动作开始，想象角色如何回应身边的人，让性格、情感和故事彼此呼应。","把角色带到盲盒、胸针、绘本与真实空间里，跟进打样和制作，保留最有辨识度的细节。"],"cards":[{"name":"心愿小天使","theme":"守护","client":"重庆医科大学附属儿童医院","idea":"儿童医院门前，有一座孩子托举白鸽的雕塑。几十年来，几代孩子都从它身边走过。我想让这位老朋友从石座上飞下来，陪孩子走进医院。","story":"我把托举白鸽时展开的双臂延伸成一对蓝粉色翅膀。小天使张开双手，露出白衣袖口的双色纹样，像是正要给孩子一个拥抱。","colors":["#0986B5","#D05B98","#090304","#F6DED5"],"src":"assets/art-3.webp","demo":true,"draft":false,"more":[{"type":"angelboard","src":"assets/wish-angel-board.webp","demo":true,"caption":"雕塑原型、角色多视图与文创应用"}],"project":"angel","scope":"小天使戴上花叶头冠、穿上蜜蜂装，也会托着下巴发呆。我把托腮的动作画在帆布包上，让一排不同造型的小天使绕着渔夫帽的帽檐飞一圈。"},{"name":"麦小七","theme":"温暖","client":"东莞市第七人民医院","idea":"我从麦洲岛的名字里取出一个「麦」字，把麦穗变成麦小七头顶的一撮小芽。额头上的三粒麦子呼应头顶的轮廓，胸前的绿色数字 7 则把它和医院的名字连在一起。","story":"麦小七来自麦洲岛，是岛上的吉祥物。它把一颗红心抱在怀里，歪着头，朝你眨眨眼。\n「今天的心情，想和我说说吗？」","colors":["#FFE572","#FFFAEE","#C8EB60","#40B549","#FF694E"],"src":"assets/art-4.webp","demo":true,"draft":false,"more":[{"src":"assets/art-5.webp","caption":"心灵疗愈师 · 角色插画","demo":true},{"type":"pack","src":"assets/art-6.webp","caption":"麦小七系列盲盒 · 单盒包装与整套陈列","demo":true}],"project":"mai"},{"name":"叮咚","theme":"疗愈","client":"荆门市妇幼保健院","idea":"荆门的龙泉、蒙泉、惠泉和顺泉，孕育了泉水精灵叮咚。我从「泉」字的象形写法里提取轮廓，把向下流动的水线画成长长的手臂，让叮咚挥手时也有了水流的弧度。","story":"叮咚能感知情绪，也能用泉水滋润万物。它活泼好动，喜欢奔跑，喜欢传统文化，最爱和小朋友一起玩。","colors":["#9FE8F1","#237BA3","#D5ED83","#F7D463","#F7FDFF"],"src":"assets/art-7.webp","demo":true,"draft":false,"more":[{"slot":1,"src":"assets/art-8.webp","caption":"角色三视图与配色","demo":true},{"slot":4,"src":"assets/art-9.webp","caption":"向上 · 三维动作设计","demo":true},{"galleryKey":"views","caption":"角色四视图","category":"角色设定","src":"assets/dingdong-views.webp","demo":true},{"galleryKey":"flower","caption":"泉水叮咚 · 风车花","category":"主题插画","src":"assets/dingdong-flower.webp","demo":true},{"galleryKey":"elephants","caption":"和小象一起玩水","category":"主题插画","src":"assets/dingdong-elephants.webp","demo":true},{"galleryKey":"message","caption":"泉涌生机，美好同源 · 举牌摆件","category":"文创设计","src":"assets/dingdong-message.webp","demo":true},{"galleryKey":"profile","caption":"你好，我是叮咚","category":"角色设定","src":"assets/dingdong-profile.webp","demo":true},{"galleryKey":"pose","caption":"倒立的叮咚","category":"表情与动作","src":"assets/dingdong-pose.webp","demo":true}],"project":"spring","role":"IP 主案设计师","slogan":"泉涌生机，美好同源","detail":"胸前的一滴水、脚边起伏的波纹，都呼应着「生命之源」。头顶涌出的泉水从嫩绿过渡到浅黄，里面藏着五彩斑斓的记忆。"},{"name":"乔乔","theme":"地域文化","client":"武汉血液中心","idea":"在武汉，一座桥连起长江两岸。一次无偿献血，也能让两个素未谋面的人有了联系。我把这份联系画成了乔哥和乔妹牵在一起的手。","story":"我用连帽衫和背带裙区分乔哥与乔妹，再用相同的红色和胸前的白色血滴，让人一眼认出他们来自武汉血液中心。","colors":["#FBE0DD","#F48483","#CD3026","#F5FAFD","#433F44"],"src":"assets/art-10.webp","demo":false,"draft":false,"more":[],"project":"qiao"},{"project":"yue","name":"悦悦康康","theme":"陪伴","client":"广东省妇幼保健院","role":"IP 主案设计师兼项目经理","period":"2023.01 – 2025.06","idea":"院方希望保留熊猫。怎样让人一眼认出这是广东省妇幼的熊猫？我在院徽里找到了答案。环抱母婴的木棉花，既是广州的印记，也传递着守护的含义。","story":"我把木棉花的花瓣轮廓和色彩融入熊猫的耳朵与眼周斑纹。孩子先看见熟悉的熊猫，再从它的脸上认出院徽里的花。","scope":"我负责角色和文创设计，协调院方、插画与动画制作人员、三维设计师和供应商。项目从形象升级延伸到绘本、动画与院内空间，我还跟进了系列盲盒、胸针和喜仔饼的打样与量产。","colors":["#EE5138","#FF9966","#FFE4BD","#A3DADE","#44393A"],"src":"assets/art-11.webp?v=pandas1","demo":true,"draft":false,"more":[{"type":"xiaoyue","caption":"小悦医生系列闪卡","src":"assets/xiaoyue-flashcards.webp","demo":true,"intro":"小悦医生举起盾牌挡住病毒，抱着篮球跑上球场，到了晚上就盖好被子睡觉。系列包含一张角色卡和五张健康主题卡，把合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手画成孩子熟悉的场景。"},{"type":"yuebox","caption":"悦康好礼系列盲盒","src":"assets/yuekang-blindbox.webp","demo":true,"intro":"我保留了悦悦和康康的星星眼和花瓣眼圈，用球拍、足球和戏服，给每个造型安排一个小故事。到了婚礼主题，两只熊猫穿上礼服，一起站进玫瑰花窗里，把「百年好合」的祝福装进双人礼盒。"},{"type":"yuemoon","caption":"悦月 · 中秋月饼礼盒","src":"assets/yuemoon-gift.webp","demo":true,"intro":"中秋的圆月下，悦悦和康康踏着祥云相聚。木棉花从角色的耳边延伸到礼盒上，呼应广东省妇幼保健院的院徽。橙金色的手提袋和礼盒沿用同一轮圆月，把「花好、月圆、人长久」的祝福送到家。"}]}],"goods":[{"project":"mai","name":"麦小七 · 系列盲盒","desc":"从抱着红心的「心灵疗愈师」到拿起画笔的「艺术疗愈师」，我用七个造型讲述麦小七在麦洲岛的日常。换了衣服和道具，头顶那一穗麦子，依然让人一眼就能认出它。","src":"assets/art-12.webp?v=meadow1","demo":true,"more":[]}],"filmRev":1,"movies":[{"name":"心愿小天使","desc":"从重庆医科大学附属儿童医院的雕塑出发，小天使在白鸽身旁苏醒，展开粉蓝色的翅膀，飞到孩子们身边。片尾展示了从角色形象延伸出的书签、玩偶和挂件。","demo":false,"src":"wish-angel.mp4","more":[],"poster":"assets/art-13.jpeg"},{"project":"qiao","name":"乔乔","desc":"武汉血液中心 IP 动画。跟着乔哥和乔妹走过武汉的桥，认识献血者和志愿者，再到故事书和文创产品里找一找他们的身影。","src":"qiaoqiao.mp4","duration":"01:24","demo":false,"more":[],"poster":"assets/art-14.jpeg"}],"maiRev":1,"maiBoxRev":1,"caseRev":1,"springRev":1,"flashRev":1,"boxRev":1,"angelRev":1,"galleryRev":1,"qiaoRev":1,"yueArtRev":1,"ending":"assets/island-reading.webp","bannerRev":1,"endingDemo":true,"contactQR":"assets/contact-qr.png","galleryContactRev":1,"extensionFrames":[{"project":"angel","frameId":"wish","caption":"小天使飞过医院庭院","src":"assets/gallery-wish.jpeg"},{"project":"qiao","frameId":"book","caption":"乔哥与乔妹 · 故事绘本","src":"assets/gallery-book.jpeg"},{"project":"qiao","frameId":"gifts","caption":"乔乔 · 文创礼品","src":"assets/gallery-gifts.jpeg"}],"avatarRev":1,"portrait":true}</script>
 <script>'use strict';
 const $=id=>document.getElementById(id), root=$('app'), dlg=$('modal'), initial=JSON.parse($('seed').textContent)
 let d=initial, palette=false, busy=false, noticeTimer, observer, db, draft, selection, dirty=false, persisted=true, reading=0
@@ -581,26 +590,31 @@ function springCase(c,i){
 function mood(){
 return '<div class="bar">'+heading('角色情绪板','Mood Board')+'<div class="switcher">'+btn('cards',icon('grid')+'角色','row '+(!palette?'on':''))+btn('pal',icon('colors')+'色彩','row '+(palette?'on':''))+'</div></div><div class="boards'+(d.cards.length===5?' five':'')+'">'+d.cards.map((c,i)=>'<button class="board'+(c.project==='qiao'?' qiaoTile':c.project==='angel'?' angelTile':c.project==='yue'?' yueTile':c.project==='spring'?' springTile':'')+'" data-a="card:'+i+'" '+vstyle(i)+'>'+(palette?'<div class="pal">'+c.colors.map(v=>'<i style="background:'+v+'"><em>'+v+'</em></i>').join('')+'</div>':img(c.src,c.name))+'<div class="bar caption"><b>'+esc(c.name)+'</b><span>'+esc(c.theme)+'</span></div></button>').join('')+'</div>'+(d.cards.some(c=>c.demo||c.draft)?tag('本区含示意插画与故事，点击角色查看设定。'):'')
 }
+const yueProducts={
+ xiaoyue:{anchor:'xiaoyue-flashcards',short:'闪卡',title:'小悦医生系列闪卡',alt:'小悦医生系列闪卡，包含小悦医生、合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手',label:'健康科普文创',detail:'文创衍生 · 06 款',style:''},
+ yuebox:{anchor:'yuekang-blindbox',short:'盲盒',title:'悦康好礼系列盲盒',alt:'悦悦和康康的运动、戏服等主题公仔与婚礼双人礼盒',label:'盲盒与礼盒设计',detail:'文创衍生 · 公仔与礼盒',style:' giftBox'},
+ yuemoon:{anchor:'yuemoon',short:'月饼礼盒',title:'悦月 · 中秋月饼礼盒',alt:'悦悦康康 × 广州酒家「悦月」联名月饼礼盒、手提袋及月饼展示',label:'悦悦康康 × 广州酒家',detail:'悦悦康康 × 广州酒家',style:' moonGift'}
+}
 function flashPanel(i,j,detail=false){
  const c=d.cards[i], m=c.more[j]
- const box=m.type==='yuebox'
- const title=esc(m.caption||(box?'悦康好礼系列盲盒':'小悦医生系列闪卡'))
- const alt=box?'悦悦和康康的运动、戏服等主题公仔与婚礼双人礼盒':'小悦医生系列闪卡，包含小悦医生、合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手'
- const id=box?'yuekang-blindbox':'xiaoyue-flashcards'
+ const item=yueProducts[m.type]
+ const title=esc(m.caption||item.title)
+ const alt=item.alt
+ const id=item.anchor
  const text=esc(m.intro||'')
  const credit=m.demo?tag('AI 预览图，参考原作生成'):''
- const action=detail?(d.readonly?'':btn('pack:'+i+':'+j,icon('pen')+(box?'更换盲盒原图':'更换闪卡原图'),'pill line')):btn('product:'+i+':'+j,'查看'+esc(c.name)+'项目','pill line')
- const label=box?(detail?'文创衍生 · 公仔与礼盒':esc(c.name)+'　/　盲盒与礼盒设计'):(detail?'文创衍生 · 06 款':esc(c.name)+'　/　健康科普文创')
- return '<article class="flashPiece '+(detail?'flashDetail':'flashFeature')+(box?' giftBox':'')+'"'+(detail?' id="'+id+'"':'')+'><div class="flashText"><div class="flashLabel">'+label+'</div><h3>'+title+'</h3><p>'+text+'</p>'+credit+action+'</div><button type="button" class="flashPhoto" aria-label="放大'+title+'" data-a="zoom:cards:'+i+':'+j+'">'+img(m.src,alt)+'<span class="icon">'+icon('zoom')+'</span></button></article>'
+ const action=detail?(d.readonly?'':btn('pack:'+i+':'+j,icon('pen')+'更换'+item.short+'原图','pill line')):btn('product:'+i+':'+j,'查看'+esc(c.name)+'项目','pill line')
+ const label=detail?item.detail:(m.type==='yuemoon'?'':esc(c.name)+'　/　')+item.label
+ return '<article class="flashPiece '+(detail?'flashDetail':'flashFeature')+item.style+'"'+(detail?' id="'+id+'"':'')+'><div class="flashText"><div class="flashLabel">'+label+'</div><h3>'+title+'</h3><p>'+text+'</p>'+credit+action+'</div><button type="button" class="flashPhoto" aria-label="放大'+title+'" data-a="zoom:cards:'+i+':'+j+'">'+img(m.src,alt)+'<span class="icon">'+icon('zoom')+'</span></button></article>'
 }
 function flashFeature(){
  const i=d.cards.findIndex(c=>c.project==='yue')
  if(i<0)return ''
  return d.cards[i].more.map((m,j)=>isYueProduct(m)?flashPanel(i,j):'').join('')
 }
-function isYueProduct(m){return m.type==='xiaoyue'||m.type==='yuebox'}
+function isYueProduct(m){return Object.prototype.hasOwnProperty.call(yueProducts,m.type)}
 function scrollFlash(type){
- const section=dlg.querySelector(type==='yuebox'?'#yuekang-blindbox':'#xiaoyue-flashcards')
+ const section=dlg.querySelector('#'+yueProducts[type].anchor)
  if(section)dlg.scrollTo({top:section.getBoundingClientRect().top-dlg.getBoundingClientRect().top+dlg.scrollTop-(dlg.querySelector('.caseBar')?.offsetHeight||0)-12,behavior:'instant'})
 }
 
@@ -621,10 +635,10 @@ function angelFigure(m,i,j){
 }
 
 function yueCase(c,i){
- const preview=c.demo?tag('木棉花灵感图 · AI 生成'):''
+ const preview=c.demo?tag('AI 预览图，院徽与文字以原稿为准'):''
  const credits=[c.role,c.period].filter(Boolean).map(esc).join('<br>')
  const edit=d.readonly?'':'<div class="caseEdit">'+btn('form:cards:'+i,icon('pen')+'编辑案例与作品图','pill line')+'</div>'
- return '<div class="detail"><div><button class="mainimg" aria-label="放大封面" data-a="zoom:cards:'+i+'">'+img(c.src,c.demo?'木棉花灵感图':c.name)+'</button><div class="swatches">'+c.colors.map(v=>'<i title="'+v+'" style="background:'+v+'"></i>').join('')+'</div>'+preview+'</div><div class="copy"><div class="tag">'+esc(c.theme)+'　/　'+esc(c.client)+'</div><h2>'+esc(c.name)+'</h2><div class="credits">'+credits+'</div>'+(c.idea?'<h3>从院徽里找到木棉花</h3><p>'+esc(c.idea)+'</p>':'')+(c.story?'<h3>让花瓣长在熊猫耳朵上</h3><p>'+esc(c.story)+'</p>':'')+'</div></div>'+(c.scope?'<div class="production"><h3>从角色到文创与空间</h3><p>'+esc(c.scope)+'</p></div>':'')+extras('cards',i)+edit
+ return '<div class="detail"><div><button class="mainimg" aria-label="放大封面" data-a="zoom:cards:'+i+'">'+img(c.src,c.name+' · '+c.client+'品牌 IP 形象')+'</button><div class="swatches">'+c.colors.map(v=>'<i title="'+v+'" style="background:'+v+'"></i>').join('')+'</div>'+preview+'</div><div class="copy"><div class="tag">'+esc(c.theme)+'　/　'+esc(c.client)+'</div><h2>'+esc(c.name)+'</h2><div class="credits">'+credits+'</div>'+(c.idea?'<h3>从院徽里找到木棉花</h3><p>'+esc(c.idea)+'</p>':'')+(c.story?'<h3>让花瓣长在熊猫耳朵上</h3><p>'+esc(c.story)+'</p>':'')+'</div></div>'+(c.scope?'<div class="production"><h3>从角色到文创与空间</h3><p>'+esc(c.scope)+'</p></div>':'')+extras('cards',i)+edit
 }
 function extras(k,i){
  return '<div class="extras">'+dataRef(k,i).more.map((m,j)=>{
@@ -658,7 +672,7 @@ function extendedImages(){
   for(const m of galleryItems(c)){
    if(m.src===c.src)continue
    const priority=m.frameId==='wish'?1:m.galleryKey==='flower'?2:m.caption==='麦小七 · 系列盲盒'?3:m.type==='yuebox'?4:m.frameId==='book'?5:m.galleryKey==='elephants'?6:10
-   list.push({...m,authorIP:c.name,priority})
+   list.push({...m,authorIP:c.name,priority,caption:m.type==='yuemoon'?'广州酒家联名 · '+m.caption:m.caption})
   }
  })
  return list.sort((a,b)=>a.priority-b.priority)
@@ -704,7 +718,7 @@ function galleryItems(c){
  }
  const extra=(m,j)=>add(m,c.name+' · 作品 '+(j+1))
  c.more.filter(m=>m.galleryKey).forEach(extra)
- add(c,c.project==='yue'&&c.demo?'木棉花灵感图':c.name+' · 角色形象')
+ add(c,c.name+(c.project==='yue'?' · 品牌主视觉':' · 角色形象'))
  c.more.filter(m=>!m.galleryKey).forEach(extra)
  if(c.project)d.goods.filter(g=>g.project===c.project).forEach(g=>{
    add(g,g.name)
@@ -836,9 +850,9 @@ else if(location.hash.endsWith('-gallery')){
   const key=galleryIds[location.hash]
   const i=key?d.cards.findIndex(c=>c.project===key||(key==='qiao'&&c.name==='乔乔')):-1
   if(i>=0){$('mood').scrollIntoView({behavior:'instant'});card(i,true)}
-}else if(['#xiaoyue-flashcards','#yuekang-blindbox'].includes(location.hash)){
+}else if(Object.values(yueProducts).some(v=>'#'+v.anchor===location.hash)){
   const i=d.cards.findIndex(c=>c.project==='yue')
-  if(i>=0){$('goods').scrollIntoView({behavior:'instant'});card(i);scrollFlash(location.hash==='#yuekang-blindbox'?'yuebox':'xiaoyue')}
+  if(i>=0){$('goods').scrollIntoView({behavior:'instant'});card(i);scrollFlash(Object.keys(yueProducts).find(k=>'#'+yueProducts[k].anchor===location.hash))}
 }else if(location.hash==='#mai-goods'){
   $('mai-goods')?.scrollIntoView({behavior:'instant',block:'start'})
 }else if(location.hash==='#wish-angel'){
