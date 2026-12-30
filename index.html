@@ -483,13 +483,53 @@ dialog{padding:0;border:0;background:var(--page);color:var(--ink);border-radius:
  .islandView .english,.islandView h1{margin-inline:auto}
  .islandView .row{justify-content:center}
 }
+@media(min-width:881px){.navlinks{gap:clamp(15px,2.2vw,37px)}}
+@media(min-width:881px) and (max-width:1080px){.navlinks{gap:1.48vw;font-size:14px}.tools .pill{padding-inline:12px}}
+#ip-gallery{border-top:1px dashed #b4c1b8}
+.exHead,.exTabs,.exText,.contactBlock{display:flex;align-items:center}
+.exHead{justify-content:space-between;gap:20px;flex-wrap:wrap}
+.exTabs{flex-wrap:wrap;gap:5px}
+.exTabs button{color:#49645e;padding:7px 14px;border-radius:99px;font-size:15px;font-weight:550}
+.exTabs button:hover{background:#eeeada}
+.exTabs button[aria-pressed=true]{color:#fff;background:var(--green)}
+.exGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin:27px 0}
+.exTile{display:flex;flex-direction:column;text-align:left;gap:9px;min-width:0}
+.exPhoto{width:100%;aspect-ratio:1.6;display:flex;justify-content:center;align-items:center;overflow:hidden;background:#f2eee4;border-radius:16px}
+.exPhoto img{width:100%;height:100%;transition:transform .35s;object-fit:contain}
+.exPhoto .angelSheet{height:100%;width:auto;aspect-ratio:1054/1492}
+.exPhoto>img.landscape{object-fit:cover}
+.exTile:hover .exPhoto img{transform:scale(1.025)}
+.exText{gap:9px;line-height:1.5;padding-inline:2px}
+.exText>span{font-size:13px;color:#87523a;white-space:nowrap;flex:none}
+.exText strong{font-size:16px;font-weight:550}
+.exMore,.extensions .note{text-align:center}
+.contactBlock{text-align:left;gap:14px;margin:18px 0 0;color:var(--ink);width:fit-content}
+.contactBlock img,.contactDialog img{background:white;image-rendering:pixelated;object-fit:contain}
+.contactBlock img{width:147px;height:147px;box-shadow:0 4px 18px #754d3412;border-radius:9px}
+.contactBlock span{display:grid;gap:3px;white-space:nowrap}
+.contactBlock small{color:#695345;font-size:13px}
+.contactDialog{width:min(94vw,440px);text-align:center;padding:30px 8px 24px}
+.contactDialog h2{font-size:30px}
+.contactDialog img{width:min(343px,80vw,60vh);aspect-ratio:1;display:block;margin:15px auto}
+.contactDialog p{font-size:15px}
+@media(min-width:901px){#about .closingWords:has(.contactBlock){padding:2vw 0 3vw}}
+@media(min-width:901px) and (max-width:1280px){.contactBlock img{width:98px;height:98px}.contactBlock{margin-top:12px}.closingWords:has(.contactBlock) p{font-size:14px!important}}
+@media(max-width:900px){.contactBlock{margin:16px auto 8px}.exGrid{gap:24px 15px}.exText{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:760px){.exHead{gap:14px}.exTabs{gap:3px}.exTabs button{font-size:14px;padding:6px 11px}.exGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 23px;gap:20px 12px}.exPhoto{border-radius:11px}.exText strong{font-size:14px}.exText>span{font-size:12px}.exTile{gap:6px}}
+@media(max-width:600px){.contactBlock{margin:18px 0 8px}}
+.exMore .pill{margin-inline:auto}
+@media(max-width:540px){
+ .exTabs{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .exTabs button{padding:7px 1px;background:#f3eee2}
+ .exTabs button[aria-pressed=true]{background:var(--green)}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <dialog id="modal"></dialog>
 <div id="msg" class="toast" role="status"></div>
-<script type="application/json" id="seed">{"version":1,"readonly":true,"key":"island-presentation","author":"刘苗","name":"刘苗的奇想岛","english":"Miao’s Little World","intro":"你好，我是刘苗，一名 IP 设计师与插画师。\n我从文化与日常中提炼灵感，创造有故事的角色。","story":"在云朵和河流之间，有一座收藏心愿的小岛。\n\n清晨，心愿小天使收下孩子们的愿望。来自麦洲岛的麦小七把它们藏进晒暖的麦穗里。路过泉眼，叮咚给每个心愿留下一声清响。到了傍晚，乔乔穿过桥，把这一天的心意送到对岸。\n\n我把不同项目里的角色，想象成偶尔会在岛上相遇的朋友。","about":"我是刘苗，视觉传达设计专业出身，专注品牌 IP 创意、角色设定、插画与文创产品开发。我喜欢从文化背景和事物本身提炼核心创意，找到一个让人记得住的形象。","email":"","photo":"assets/art-1.png","cover":"assets/art-2.webp","coverDemo":true,"methods":["从院徽中的木棉花，到武汉的桥，我寻找能代表品牌的视觉特征，再把它们变成角色的轮廓和细节。","从一个小动作开始，想象角色如何回应身边的人，让性格、情感和故事彼此呼应。","把角色带到盲盒、胸针、绘本与真实空间里，跟进打样和制作，保留最有辨识度的细节。"],"cards":[{"name":"心愿小天使","theme":"守护","client":"重庆医科大学附属儿童医院","idea":"儿童医院门前，有一座孩子托举白鸽的雕塑。几十年来，几代孩子都从它身边走过。我想让这位老朋友从石座上飞下来，陪孩子走进医院。","story":"我把托举白鸽时展开的双臂延伸成一对蓝粉色翅膀。小天使张开双手，露出白衣袖口的双色纹样，像是正要给孩子一个拥抱。","colors":["#0986B5","#D05B98","#090304","#F6DED5"],"src":"assets/art-3.webp","demo":true,"draft":false,"more":[{"type":"angelboard","src":"assets/wish-angel-board.webp","demo":true,"caption":"雕塑原型、角色多视图与文创应用"}],"project":"angel","scope":"小天使戴上花叶头冠、穿上蜜蜂装，也会托着下巴发呆。我把托腮的动作画在帆布包上，让一排不同造型的小天使绕着渔夫帽的帽檐飞一圈。"},{"name":"麦小七","theme":"温暖","client":"东莞市第七人民医院","idea":"我从麦洲岛的名字里取出一个「麦」字，把麦穗变成麦小七头顶的一撮小芽。额头上的三粒麦子呼应头顶的轮廓，胸前的绿色数字 7 则把它和医院的名字连在一起。","story":"麦小七来自麦洲岛，是岛上的吉祥物。它把一颗红心抱在怀里，歪着头，朝你眨眨眼。\n「今天的心情，想和我说说吗？」","colors":["#FFE572","#FFFAEE","#C8EB60","#40B549","#FF694E"],"src":"assets/art-4.webp","demo":true,"draft":false,"more":[{"src":"assets/art-5.webp","caption":"心灵疗愈师 · 角色插画","demo":true},{"type":"pack","src":"assets/art-6.webp","caption":"麦小七系列盲盒 · 单盒包装与整套陈列","demo":true}],"project":"mai"},{"name":"叮咚","theme":"疗愈","client":"荆门市妇幼保健院","idea":"荆门的龙泉、蒙泉、惠泉和顺泉，孕育了泉水精灵叮咚。我从「泉」字的象形写法里提取轮廓，把向下流动的水线画成长长的手臂，让叮咚挥手时也有了水流的弧度。","story":"叮咚能感知情绪，也能用泉水滋润万物。它活泼好动，喜欢奔跑，喜欢传统文化，最爱和小朋友一起玩。","colors":["#9FE8F1","#237BA3","#D5ED83","#F7D463","#F7FDFF"],"src":"assets/art-7.webp","demo":true,"draft":false,"more":[{"slot":1,"src":"assets/art-8.webp","caption":"角色三视图与配色","demo":true},{"slot":4,"src":"assets/art-9.webp","caption":"向上 · 三维动作设计","demo":true},{"galleryKey":"views","caption":"角色四视图","category":"角色设定","src":"assets/dingdong-views.webp","demo":true},{"galleryKey":"flower","caption":"泉水叮咚 · 风车花","category":"主题插画","src":"assets/dingdong-flower.webp","demo":true},{"galleryKey":"elephants","caption":"和小象一起玩水","category":"主题插画","src":"assets/dingdong-elephants.webp","demo":true},{"galleryKey":"message","caption":"泉涌生机，美好同源 · 举牌摆件","category":"文创设计","src":"assets/dingdong-message.webp","demo":true},{"galleryKey":"profile","caption":"你好，我是叮咚","category":"角色设定","src":"assets/dingdong-profile.webp","demo":true},{"galleryKey":"pose","caption":"倒立的叮咚","category":"表情与动作","src":"assets/dingdong-pose.webp","demo":true}],"project":"spring","role":"IP 主案设计师","slogan":"泉涌生机，美好同源","detail":"胸前的一滴水、脚边起伏的波纹，都呼应着「生命之源」。头顶涌出的泉水从嫩绿过渡到浅黄，里面藏着五彩斑斓的记忆。"},{"name":"乔乔","theme":"地域文化","client":"武汉血液中心","idea":"在武汉，一座桥连起长江两岸。一次无偿献血，也能让两个素未谋面的人有了联系。我把这份联系画成了乔哥和乔妹牵在一起的手。","story":"我用连帽衫和背带裙区分乔哥与乔妹，再用相同的红色和胸前的白色血滴，让人一眼认出他们来自武汉血液中心。","colors":["#FBE0DD","#F48483","#CD3026","#F5FAFD","#433F44"],"src":"assets/art-10.webp","demo":false,"draft":false,"more":[],"project":"qiao"},{"project":"yue","name":"悦悦康康","theme":"陪伴","client":"广东省妇幼保健院","role":"IP 主案设计师兼项目经理","period":"2023.01 – 2025.06","idea":"院方希望保留熊猫。怎样让人一眼认出这是广东省妇幼的熊猫？我在院徽里找到了答案。环抱母婴的木棉花，既是广州的印记，也传递着守护的含义。","story":"我把木棉花的花瓣轮廓和色彩融入熊猫的耳朵与眼周斑纹。孩子先看见熟悉的熊猫，再从它的脸上认出院徽里的花。","scope":"我负责角色和文创设计，协调院方、插画与动画制作人员、三维设计师和供应商。项目从形象升级延伸到绘本、动画与院内空间，我还跟进了系列盲盒、胸针和喜仔饼的打样与量产。","colors":["#EE5138","#FF9966","#FFE4BD","#A3DADE","#44393A"],"src":"assets/art-11.webp","demo":true,"draft":false,"more":[{"type":"xiaoyue","caption":"小悦医生系列闪卡","src":"assets/xiaoyue-flashcards.webp","demo":true,"intro":"小悦医生举起盾牌挡住病毒，抱着篮球跑上球场，到了晚上就盖好被子睡觉。系列包含一张角色卡和五张健康主题卡，把合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手画成孩子熟悉的场景。"},{"type":"yuebox","caption":"悦康好礼系列盲盒","src":"assets/yuekang-blindbox.webp","demo":true,"intro":"我保留了悦悦和康康的星星眼和花瓣眼圈，用球拍、足球和戏服，给每个造型安排一个小故事。到了婚礼主题，两只熊猫穿上礼服，一起站进玫瑰花窗里，把「百年好合」的祝福装进双人礼盒。"}]}],"goods":[{"project":"mai","name":"麦小七 · 系列盲盒","desc":"从抱着红心的「心灵疗愈师」到拿起画笔的「艺术疗愈师」，我用七个造型讲述麦小七在麦洲岛的日常。换了衣服和道具，头顶那一穗麦子，依然让人一眼就能认出它。","src":"assets/art-12.webp","demo":true,"more":[]}],"filmRev":1,"movies":[{"name":"心愿小天使","desc":"从重庆医科大学附属儿童医院的雕塑出发，小天使在白鸽身旁苏醒，展开粉蓝色的翅膀，飞到孩子们身边。片尾展示了从角色形象延伸出的书签、玩偶和挂件。","demo":false,"src":"wish-angel.mp4","more":[],"poster":"assets/art-13.jpeg"},{"project":"qiao","name":"乔乔","desc":"武汉血液中心 IP 动画。跟着乔哥和乔妹走过武汉的桥，认识献血者和志愿者，再到故事书和文创产品里找一找他们的身影。","src":"qiaoqiao.mp4","duration":"01:24","demo":false,"more":[],"poster":"assets/art-14.jpeg"}],"maiRev":1,"caseRev":1,"springRev":1,"flashRev":1,"boxRev":1,"angelRev":1,"galleryRev":1,"qiaoRev":1,"ending":"assets/island-reading.webp","bannerRev":1,"endingDemo":true,"avatarRev":1,"portrait":true}</script>
+<script type="application/json" id="seed">{"version":1,"readonly":true,"key":"island-presentation","author":"刘苗","name":"刘苗的奇想岛","english":"Miao’s Little World","intro":"你好，我是刘苗，一名 IP 设计师与插画师。\n我从文化与日常中提炼灵感，创造有故事的角色。","story":"在云朵和河流之间，有一座收藏心愿的小岛。\n\n清晨，心愿小天使收下孩子们的愿望。来自麦洲岛的麦小七把它们藏进晒暖的麦穗里。路过泉眼，叮咚给每个心愿留下一声清响。到了傍晚，乔乔穿过桥，把这一天的心意送到对岸。\n\n我把不同项目里的角色，想象成偶尔会在岛上相遇的朋友。","about":"我是刘苗，视觉传达设计专业出身，专注品牌 IP 创意、角色设定、插画与文创产品开发。我喜欢从文化背景和事物本身提炼核心创意，找到一个让人记得住的形象。","email":"","photo":"assets/art-1.png","cover":"assets/art-2.webp","coverDemo":true,"methods":["从院徽中的木棉花，到武汉的桥，我寻找能代表品牌的视觉特征，再把它们变成角色的轮廓和细节。","从一个小动作开始，想象角色如何回应身边的人，让性格、情感和故事彼此呼应。","把角色带到盲盒、胸针、绘本与真实空间里，跟进打样和制作，保留最有辨识度的细节。"],"cards":[{"name":"心愿小天使","theme":"守护","client":"重庆医科大学附属儿童医院","idea":"儿童医院门前，有一座孩子托举白鸽的雕塑。几十年来，几代孩子都从它身边走过。我想让这位老朋友从石座上飞下来，陪孩子走进医院。","story":"我把托举白鸽时展开的双臂延伸成一对蓝粉色翅膀。小天使张开双手，露出白衣袖口的双色纹样，像是正要给孩子一个拥抱。","colors":["#0986B5","#D05B98","#090304","#F6DED5"],"src":"assets/art-3.webp","demo":true,"draft":false,"more":[{"type":"angelboard","src":"assets/wish-angel-board.webp","demo":true,"caption":"雕塑原型、角色多视图与文创应用"}],"project":"angel","scope":"小天使戴上花叶头冠、穿上蜜蜂装，也会托着下巴发呆。我把托腮的动作画在帆布包上，让一排不同造型的小天使绕着渔夫帽的帽檐飞一圈。"},{"name":"麦小七","theme":"温暖","client":"东莞市第七人民医院","idea":"我从麦洲岛的名字里取出一个「麦」字，把麦穗变成麦小七头顶的一撮小芽。额头上的三粒麦子呼应头顶的轮廓，胸前的绿色数字 7 则把它和医院的名字连在一起。","story":"麦小七来自麦洲岛，是岛上的吉祥物。它把一颗红心抱在怀里，歪着头，朝你眨眨眼。\n「今天的心情，想和我说说吗？」","colors":["#FFE572","#FFFAEE","#C8EB60","#40B549","#FF694E"],"src":"assets/art-4.webp","demo":true,"draft":false,"more":[{"src":"assets/art-5.webp","caption":"心灵疗愈师 · 角色插画","demo":true},{"type":"pack","src":"assets/art-6.webp","caption":"麦小七系列盲盒 · 单盒包装与整套陈列","demo":true}],"project":"mai"},{"name":"叮咚","theme":"疗愈","client":"荆门市妇幼保健院","idea":"荆门的龙泉、蒙泉、惠泉和顺泉，孕育了泉水精灵叮咚。我从「泉」字的象形写法里提取轮廓，把向下流动的水线画成长长的手臂，让叮咚挥手时也有了水流的弧度。","story":"叮咚能感知情绪，也能用泉水滋润万物。它活泼好动，喜欢奔跑，喜欢传统文化，最爱和小朋友一起玩。","colors":["#9FE8F1","#237BA3","#D5ED83","#F7D463","#F7FDFF"],"src":"assets/art-7.webp","demo":true,"draft":false,"more":[{"slot":1,"src":"assets/art-8.webp","caption":"角色三视图与配色","demo":true},{"slot":4,"src":"assets/art-9.webp","caption":"向上 · 三维动作设计","demo":true},{"galleryKey":"views","caption":"角色四视图","category":"角色设定","src":"assets/dingdong-views.webp","demo":true},{"galleryKey":"flower","caption":"泉水叮咚 · 风车花","category":"主题插画","src":"assets/dingdong-flower.webp","demo":true},{"galleryKey":"elephants","caption":"和小象一起玩水","category":"主题插画","src":"assets/dingdong-elephants.webp","demo":true},{"galleryKey":"message","caption":"泉涌生机，美好同源 · 举牌摆件","category":"文创设计","src":"assets/dingdong-message.webp","demo":true},{"galleryKey":"profile","caption":"你好，我是叮咚","category":"角色设定","src":"assets/dingdong-profile.webp","demo":true},{"galleryKey":"pose","caption":"倒立的叮咚","category":"表情与动作","src":"assets/dingdong-pose.webp","demo":true}],"project":"spring","role":"IP 主案设计师","slogan":"泉涌生机，美好同源","detail":"胸前的一滴水、脚边起伏的波纹，都呼应着「生命之源」。头顶涌出的泉水从嫩绿过渡到浅黄，里面藏着五彩斑斓的记忆。"},{"name":"乔乔","theme":"地域文化","client":"武汉血液中心","idea":"在武汉，一座桥连起长江两岸。一次无偿献血，也能让两个素未谋面的人有了联系。我把这份联系画成了乔哥和乔妹牵在一起的手。","story":"我用连帽衫和背带裙区分乔哥与乔妹，再用相同的红色和胸前的白色血滴，让人一眼认出他们来自武汉血液中心。","colors":["#FBE0DD","#F48483","#CD3026","#F5FAFD","#433F44"],"src":"assets/art-10.webp","demo":false,"draft":false,"more":[],"project":"qiao"},{"project":"yue","name":"悦悦康康","theme":"陪伴","client":"广东省妇幼保健院","role":"IP 主案设计师兼项目经理","period":"2023.01 – 2025.06","idea":"院方希望保留熊猫。怎样让人一眼认出这是广东省妇幼的熊猫？我在院徽里找到了答案。环抱母婴的木棉花，既是广州的印记，也传递着守护的含义。","story":"我把木棉花的花瓣轮廓和色彩融入熊猫的耳朵与眼周斑纹。孩子先看见熟悉的熊猫，再从它的脸上认出院徽里的花。","scope":"我负责角色和文创设计，协调院方、插画与动画制作人员、三维设计师和供应商。项目从形象升级延伸到绘本、动画与院内空间，我还跟进了系列盲盒、胸针和喜仔饼的打样与量产。","colors":["#EE5138","#FF9966","#FFE4BD","#A3DADE","#44393A"],"src":"assets/art-11.webp","demo":true,"draft":false,"more":[{"type":"xiaoyue","caption":"小悦医生系列闪卡","src":"assets/xiaoyue-flashcards.webp","demo":true,"intro":"小悦医生举起盾牌挡住病毒，抱着篮球跑上球场，到了晚上就盖好被子睡觉。系列包含一张角色卡和五张健康主题卡，把合理膳食、接种疫苗、充足睡眠、适量运动和勤洗手画成孩子熟悉的场景。"},{"type":"yuebox","caption":"悦康好礼系列盲盒","src":"assets/yuekang-blindbox.webp","demo":true,"intro":"我保留了悦悦和康康的星星眼和花瓣眼圈，用球拍、足球和戏服，给每个造型安排一个小故事。到了婚礼主题，两只熊猫穿上礼服，一起站进玫瑰花窗里，把「百年好合」的祝福装进双人礼盒。"}]}],"goods":[{"project":"mai","name":"麦小七 · 系列盲盒","desc":"从抱着红心的「心灵疗愈师」到拿起画笔的「艺术疗愈师」，我用七个造型讲述麦小七在麦洲岛的日常。换了衣服和道具，头顶那一穗麦子，依然让人一眼就能认出它。","src":"assets/art-12.webp?v=meadow1","demo":true,"more":[]}],"filmRev":1,"movies":[{"name":"心愿小天使","desc":"从重庆医科大学附属儿童医院的雕塑出发，小天使在白鸽身旁苏醒，展开粉蓝色的翅膀，飞到孩子们身边。片尾展示了从角色形象延伸出的书签、玩偶和挂件。","demo":false,"src":"wish-angel.mp4","more":[],"poster":"assets/art-13.jpeg"},{"project":"qiao","name":"乔乔","desc":"武汉血液中心 IP 动画。跟着乔哥和乔妹走过武汉的桥，认识献血者和志愿者，再到故事书和文创产品里找一找他们的身影。","src":"qiaoqiao.mp4","duration":"01:24","demo":false,"more":[],"poster":"assets/art-14.jpeg"}],"maiRev":1,"maiBoxRev":1,"caseRev":1,"springRev":1,"flashRev":1,"boxRev":1,"angelRev":1,"galleryRev":1,"qiaoRev":1,"ending":"assets/island-reading.webp","bannerRev":1,"endingDemo":true,"contactQR":"assets/contact-qr.png","galleryContactRev":1,"extensionFrames":[{"project":"angel","frameId":"wish","caption":"小天使飞过医院庭院","src":"assets/gallery-wish.jpeg"},{"project":"qiao","frameId":"book","caption":"乔哥与乔妹 · 故事绘本","src":"assets/gallery-book.jpeg"},{"project":"qiao","frameId":"gifts","caption":"乔乔 · 文创礼品","src":"assets/gallery-gifts.jpeg"}],"avatarRev":1,"portrait":true}</script>
 <script>'use strict';
 const $=id=>document.getElementById(id), root=$('app'), dlg=$('modal'), initial=JSON.parse($('seed').textContent)
 let d=initial, palette=false, busy=false, noticeTimer, observer, db, draft, selection, dirty=false, persisted=true, reading=0
@@ -509,7 +549,7 @@ const face='<svg viewBox="0 0 66 62" class="face" aria-hidden="true"><g stroke="
 const star='<svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M18 1Q21 16 36 18Q20 19 18 36Q16 21 2 18Q17 16 18 1" fill="#ffc04d" stroke="#ee982f" stroke-width="2"/><path d="M32 25Q33 31 39 32Q33 33 32 39Q31 33 25 32Q31 31 32 25" fill="#ed8d45"/></svg>'
 const flower='<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#f6b94e">'+Array.from({length:7},(_,i)=>'<ellipse transform="rotate('+i*51.43+' 24 24)" cx="24" cy="12" rx="7" ry="11"/>').join('')+'</g><circle cx="24" cy="24" r="8.8" fill="#fff2bc"/><path d="M21 22v2m6-2v2m-5 3q2 2 4 0" fill="none" stroke="#73512b" stroke-width="1.5" stroke-linecap="round"/></svg>'
 const heading=(x,y,i=flower)=>'<div class="sectionTitle">'+i+'<h2>'+x+'</h2><span class="english">'+y+'</span></div>'
-const navs=[['home','首页'],['mood','角色情绪板'],['goods','文创衍生'],['film','IP 动画'],['about','关于我']]
+const navs=[['home','首页'],['mood','角色情绪板'],['ip-gallery','IP 延展图库'],['goods','文创衍生'],['film','IP 动画'],['about','关于我']]
 const tag=(s)=>'<div class="note">'+s+'</div>', img=(src,alt)=>'<img alt="'+esc(alt)+'" src="'+esc(src)+'">', demo='AI 示意图', btn=(k,v,cls='pill line')=>'<button type="button" class="'+cls+'" data-a="'+k+'">'+v+'</button>'
 const dataRef=(k,i)=>d[k][+i]
 function authorAvatar(){
@@ -610,9 +650,39 @@ function works(k){
 const film=k==='movies'
 return d[k].map((a,i)=>'<article'+(a.project==='mai'?' class="maiGoods" id="mai-goods"':'')+'><div class="'+(film?'movie':'')+'">'+(film?(a.demo?reel():(isVideo(a.src)?'<video playsinline controls preload="none" aria-label="'+esc(a.name)+'" '+(a.poster?'poster="'+esc(a.poster)+'" ':'')+'src="'+esc(a.src)+'">请使用支持 MP4 的浏览器播放。</video>':img(a.src,a.name))):'<button class="wide" data-a="zoom:goods:'+i+'" aria-label="放大'+esc(a.name)+'">'+img(a.src,a.name)+'<span class="icon">'+icon('zoom')+'</span></button>')+'<div class="worktxt"><div><h3>'+esc(a.name)+'</h3>'+(a.poster?tag('品牌 IP 动画　·　'+esc(a.duration||'01:33')):'')+(a.demo?tag(film?'网页动画示例':a.project==='mai'?'AI 预览图 · 参考原作生成':'AI 文创效果示例'):'')+'</div><p>'+esc(a.desc)+'</p></div></div>'+extras(k,i)+'</article>').join('')
 }
+let selectionIP=-1, showAllIP=false
+function extendedImages(){
+ const list=[]
+ d.cards.forEach((c,i)=>{
+  if(selectionIP>=0&&i!==selectionIP)return
+  for(const m of galleryItems(c)){
+   if(m.src===c.src)continue
+   const priority=m.frameId==='wish'?1:m.galleryKey==='flower'?2:m.caption==='麦小七 · 系列盲盒'?3:m.type==='yuebox'?4:m.frameId==='book'?5:m.galleryKey==='elephants'?6:10
+   list.push({...m,authorIP:c.name,priority})
+  }
+ })
+ return list.sort((a,b)=>a.priority-b.priority)
+}
+function extensionGrid(){
+ const works=extendedImages()
+ const subset=showAllIP?works:works.slice(0,6)
+ return '<div class="exGrid">'+subset.map((m,n)=>{
+  const pic=m.type==='angelboard'?angelSheet(m):'<img class="'+(m.frameId||m.galleryKey||m.type==='yuebox'?'landscape':'')+'" loading="lazy" alt="'+esc(m.caption)+'" src="'+esc(m.src)+'">'
+  return '<button class="exTile" data-a="eximage:'+n+'"><span class="exPhoto">'+pic+'</span><span class="exText"><span>'+esc(m.authorIP)+'</span><strong>'+esc(m.caption.startsWith(m.authorIP+' · ')?m.caption.slice(m.authorIP.length+3):m.caption)+'</strong></span></button>'
+ }).join('')+'</div>'+(works.length>6?'<div class="exMore">'+btn('exmore',showAllIP?'收起图库 ↑':'查看全部 '+works.length+' 张 ↓','pill line')+'</div>':'')
+}
+function extensionSection(){
+ const choices=[[-1,'全部'],...d.cards.map((c,i)=>[i,c.name]).filter(([i])=>galleryItems(d.cards[i]).some(m=>m.src!==d.cards[i].src))]
+ if(!choices.some(([i])=>i===selectionIP))selectionIP=-1
+ return '<div class="exHead">'+heading('IP 延展图库','IP Gallery',star)+'<div class="exTabs" role="group" aria-label="按角色筛选图库">'+choices.map(([i,name])=>'<button data-a="exfilter:'+i+'" aria-pressed="'+(i===selectionIP)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="exResult">'+extensionGrid()+'</div><p class="note">部分图片为 AI 预览图，点开可查看标注。</p>'
+}
+function contactBlock(){
+ return d.contactQR?'<button type="button" class="contactBlock" data-a="contact" aria-label="放大个人微信二维码">'+img(d.contactQR,'个人微信二维码')+'<span><b>微信联系</b><small>点击放大</small></span></button>':''
+}
+
 function render(){
 document.title=d.name+' · IP 设计作品集'
-root.innerHTML=header()+'<main><section id="home" class="hero islandView"><img class="heroPic" alt="'+esc(d.name)+' · 星光小径与云上小屋'+'" src="'+d.cover+'"><div class="wrap"><div class="intro"><div class="english">'+star+esc(d.english)+'</div><h1 class="'+(Array.from(d.name).length>7?'long':'')+'">'+esc(d.name)+'<svg aria-hidden="true" class="streak" viewBox="0 0 320 26"><path d="M5 21Q160-12 313 10Q225 7 19 24Z" fill="#f5b545"/><path d="M50 24Q161 9 291 13" fill="none" stroke="#ffc553" stroke-width="3"/></svg></h1><p>'+esc(d.intro)+'</p><div class="row"><a class="pill" href="#mood">'+icon('compass')+'探索角色</a>'+btn('story',icon('book')+'世界观手记','link')+'</div></div></div></section><section class="section mood wrap" id="mood">'+mood()+'</section><section class="section" id="goods"><div class="wrap works">'+heading('文创衍生设计','Merchandise',star)+works('goods')+flashFeature()+'</div></section><section id="film" class="section works wrap">'+heading('IP 动画','Animation',flower)+works('movies')+'</section><section id="about"><div class="wrap"><div class="methods">'+d.methods.map((v,i)=>'<div><h3>'+['IP 原创设计','IP 世界观构建','IP 商业化开发'][i]+'</h3><p>'+esc(v)+'</p></div>').join('')+'</div></div><div class="farewell"><img class="endPic" alt="花瓣上读书的女孩与小蓝鸟" loading="lazy" src="'+esc(d.ending)+'"><div class="closingWords"><h2>关于我</h2><p>'+esc(d.about)+'</p>'+(d.email?'<a href="mailto:'+esc(d.email)+'" class="pill mail">'+icon('mail')+esc(d.email)+'</a>':'')+'</div></div></section></main><footer><div class="bar wrap"><div>'+esc(d.author)+'　/　IP 设计作品集</div>'+(d.coverDemo||d.endingDemo||d.cards.some(x=>x.demo||x.draft)||[...d.goods,...d.movies].some(x=>x.demo)?'<span class="note">'+(d.coverDemo&&d.endingDemo?'首页与尾页插画为 AI 预览图':d.coverDemo?'首页插画为 AI 预览图':d.endingDemo?'尾页插画为 AI 预览图':'部分项目含 AI 预览图')+'</span>':'')+'<a href="#home">回到首页</a></div></footer>'
+root.innerHTML=header()+'<main><section id="home" class="hero islandView"><img class="heroPic" alt="'+esc(d.name)+' · 星光小径与云上小屋'+'" src="'+d.cover+'"><div class="wrap"><div class="intro"><div class="english">'+star+esc(d.english)+'</div><h1 class="'+(Array.from(d.name).length>7?'long':'')+'">'+esc(d.name)+'<svg aria-hidden="true" class="streak" viewBox="0 0 320 26"><path d="M5 21Q160-12 313 10Q225 7 19 24Z" fill="#f5b545"/><path d="M50 24Q161 9 291 13" fill="none" stroke="#ffc553" stroke-width="3"/></svg></h1><p>'+esc(d.intro)+'</p><div class="row"><a class="pill" href="#mood">'+icon('compass')+'探索角色</a>'+btn('story',icon('book')+'世界观手记','link')+'</div></div></div></section><section class="section mood wrap" id="mood">'+mood()+'</section><section id="ip-gallery" class="section wrap extensions">'+extensionSection()+'</section><section class="section" id="goods"><div class="wrap works">'+heading('文创衍生设计','Merchandise',star)+works('goods')+flashFeature()+'</div></section><section id="film" class="section works wrap">'+heading('IP 动画','Animation',flower)+works('movies')+'</section><section id="about"><div class="wrap"><div class="methods">'+d.methods.map((v,i)=>'<div><h3>'+['IP 原创设计','IP 世界观构建','IP 商业化开发'][i]+'</h3><p>'+esc(v)+'</p></div>').join('')+'</div></div><div class="farewell"><img class="endPic" alt="花瓣上读书的女孩与小蓝鸟" loading="lazy" src="'+esc(d.ending)+'"><div class="closingWords"><h2>关于我</h2><p>'+esc(d.about)+'</p>'+contactBlock()+(d.email?'<a href="mailto:'+esc(d.email)+'" class="pill mail">'+icon('mail')+esc(d.email)+'</a>':'')+'</div></div></section></main><footer><div class="bar wrap"><div>'+esc(d.author)+'　/　IP 设计作品集</div>'+(d.coverDemo||d.endingDemo||d.cards.some(x=>x.demo||x.draft)||[...d.goods,...d.movies].some(x=>x.demo)?'<span class="note">'+(d.coverDemo&&d.endingDemo?'首页与尾页插画为 AI 预览图':d.coverDemo?'首页插画为 AI 预览图':d.endingDemo?'尾页插画为 AI 预览图':'部分项目含 AI 预览图')+'</span>':'')+'<a href="#home">回到首页</a></div></footer>'
 const players=$('film').querySelectorAll('video')
 players.forEach(v=>v.addEventListener('play',()=>players.forEach(other=>{if(other!==v&&!other.paused)other.pause()})))
 document.querySelectorAll('.film').forEach(x=>{x.pauseAnimations();x.setCurrentTime(0)})
@@ -640,6 +710,7 @@ function galleryItems(c){
    add(g,g.name)
    g.more.forEach(extra)
  })
+ for(const frame of d.extensionFrames||[])if(c.project===frame.project)add(frame,frame.caption)
  return images
 }
 function card(i,album=false){
@@ -654,17 +725,18 @@ function card(i,album=false){
  dlg.setAttribute('aria-label',c.name+(album?' IP 图库':'案例介绍'))
  dlg.scrollTop=0
 }
-function inspectImage(i,index){
- const items=galleryItems(d.cards[i])
+function inspectImage(i,index,items=galleryItems(d.cards[i])){
+ const standalone=i<0
  const light=document.createElement('dialog')
  light.className='ipViewer'
- light.setAttribute('aria-label',d.cards[i].name+'大图浏览')
- light.innerHTML='<div class="ipHeader"><strong>'+esc(d.cards[i].name)+' · IP 图库</strong><button class="ipExit icon" aria-label="关闭大图">'+icon('close')+'</button></div><button type="button" class="ipStage" aria-label="放大图片" aria-pressed="false"></button><div class="ipFoot"><button class="ipPrev" aria-label="上一张">上一张</button><div aria-live="polite"><strong></strong><small></small></div><button class="ipNext" aria-label="下一张">下一张</button></div>'
+ light.setAttribute('aria-label',(standalone?'IP 延展图库':d.cards[i].name)+'大图浏览')
+ light.innerHTML='<div class="ipHeader"><strong>'+esc(standalone?'IP 延展图库':d.cards[i].name)+(standalone?'':' · IP 图库')+'</strong><button class="ipExit icon" aria-label="关闭大图">'+icon('close')+'</button></div><button type="button" class="ipStage" aria-label="放大图片" aria-pressed="false"></button><div class="ipFoot"><button class="ipPrev" aria-label="上一张">上一张</button><div aria-live="polite"><strong></strong><small></small></div><button class="ipNext" aria-label="下一张">下一张</button></div>'
  document.body.appendChild(light)
  const get=s=>light.querySelector(s),stage=get('.ipStage')
  function paint(step){
    index=(index+step+items.length)%items.length
    const m=items[index]
+   if(standalone)get('.ipHeader strong').textContent=m.authorIP+' · IP 延展图库'
    stage.innerHTML=m.type==='angelboard'?angelSheet(m):img(m.src,m.caption)
    stage.classList.remove('enlarged')
    stage.setAttribute('aria-pressed','false')
@@ -735,6 +807,21 @@ if(a==='album'||a==='card'){
  if(inBar)dlg.querySelector('.caseTabs [aria-pressed=true]').focus({preventScroll:true})
  return
 }
+if(a==='contact')return show('contactDialog','<div><h2>微信联系</h2>'+img(d.contactQR,'个人微信二维码')+'<p>用微信扫一扫，添加我为好友</p></div>')
+if(a==='exfilter'){
+ selectionIP=Number(k);showAllIP=false
+ document.querySelectorAll('.exTabs button').forEach(el=>el.setAttribute('aria-pressed',el===b))
+ $('exResult').innerHTML=extensionGrid()
+ return
+}
+if(a==='exmore'){
+ showAllIP=!showAllIP
+ $('exResult').innerHTML=extensionGrid()
+ if(!showAllIP)$('ip-gallery').scrollIntoView({block:'start',behavior:'instant'})
+ $('exResult').querySelector(showAllIP?'.exTile:nth-child(7)':'.exMore button')?.focus({preventScroll:true})
+ return
+}
+if(a==='eximage')return inspectImage(-1,Number(k),extendedImages())
 if(a==='inspect')return inspectImage(+k,+i)
 if(a==='zoom')return zoom(k,i,j)
 if(a==='cards'||a==='pal'){palette=a==='pal';$('mood').innerHTML=mood();$('mood').querySelector('.on').focus({preventScroll:true});return}
@@ -743,7 +830,8 @@ if(a==='story'){show('', '<article class="story pad">'+img(d.cover,d.name)+'<h2>
 })
 
 function init(){
-render();if(location.hash.endsWith('-gallery')){
+render();if(location.hash==='#ip-gallery')$('ip-gallery').scrollIntoView({behavior:'instant'})
+else if(location.hash.endsWith('-gallery')){
   const galleryIds={'#dingdong-gallery':'spring','#wish-angel-gallery':'angel','#maixiaoqi-gallery':'mai','#yueyue-kangkang-gallery':'yue','#qiaoqiao-gallery':'qiao'}
   const key=galleryIds[location.hash]
   const i=key?d.cards.findIndex(c=>c.project===key||(key==='qiao'&&c.name==='乔乔')):-1
@@ -751,6 +839,8 @@ render();if(location.hash.endsWith('-gallery')){
 }else if(['#xiaoyue-flashcards','#yuekang-blindbox'].includes(location.hash)){
   const i=d.cards.findIndex(c=>c.project==='yue')
   if(i>=0){$('goods').scrollIntoView({behavior:'instant'});card(i);scrollFlash(location.hash==='#yuekang-blindbox'?'yuebox':'xiaoyue')}
+}else if(location.hash==='#mai-goods'){
+  $('mai-goods')?.scrollIntoView({behavior:'instant',block:'start'})
 }else if(location.hash==='#wish-angel'){
   const i=d.cards.findIndex(c=>c.project==='angel')
   if(i>=0){$('mood').scrollIntoView({behavior:'instant'});card(i)}
