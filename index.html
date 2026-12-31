@@ -739,6 +739,54 @@ dialog{padding:0;border:0;background:var(--page);color:var(--ink);border-radius:
 .journal .story img{display:block}
 .journal .story .storyEnd{margin:24px 0}
 @media(max-width:600px){.journal .story.pad{padding:18px 20px 26px}}
+
+/* Keep the window and the horizon independent of the scrolling artwork. */
+.mistWorld{display:none}
+body:has(#modal.islandOpen[open]) .mistWorld{
+ display:block;position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 8% 10%,#fff1d6 0%,transparent 47%),radial-gradient(ellipse at 93% 37%,#ffe3c9 0%,transparent 53%),linear-gradient(154deg,#f3d3be,#d7bfb7 48%,#fbd6bc 80%,#ffefdf)}
+#modal.islandOpen::backdrop{background:transparent}
+#modal.islandOpen,.mistShelf{width:min(910px,92vw);height:81dvh;max-height:none;inset:5.8dvh 0 auto;margin:0 auto;border-radius:36px}
+.mistShelf{position:absolute;background:#fffaf1d6;box-shadow:0 4dvh 5dvh -2dvh #90523655,0 0 32px 10px #fff9eb;filter:blur(11px)}
+#modal.islandOpen{--fog:14px;background:var(--page);box-shadow:none;
+ mask-image:linear-gradient(to right,transparent,#000 var(--fog),#000 calc(100% - var(--fog)),transparent),linear-gradient(transparent,#000 var(--fog),#000 calc(100% - var(--fog)),transparent);
+ mask-composite:intersect;scrollbar-width:thin;scrollbar-color:#9e7451 transparent;overflow:auto}
+#modal.islandOpen .caseBar{background:linear-gradient(#fff5e6,#fffcf5);border-bottom-color:#d6b5974d}
+#modal.islandOpen .caseBar+.pad{padding-bottom:40px}
+#modal.islandOpen>.close{right:18px;margin-right:18px}
+.vapor{position:absolute;bottom:-3%;width:67%;height:104%;overflow:hidden;mask-image:linear-gradient(to right,#000 56%,transparent 99%);transform-origin:center bottom}
+.vapor img{width:390%;height:100%;max-width:none;display:block}
+.vapor.west{left:0;animation:cloudTide 12s ease-in-out infinite alternate}
+.vapor.east{right:0;transform:scaleX(-1);bottom:4%;mask-image:linear-gradient(to right,#000 50%,transparent),linear-gradient(to top,transparent,#000 12%);mask-composite:intersect;animation:cloudTide 15s ease-in-out -7s infinite alternate}
+.mistWorld:before,.mistWorld:after{content:"";position:absolute;inset:0;pointer-events:none}
+.mistWorld:before{z-index:1;background:radial-gradient(ellipse 30% 16% at 52% 104%,#fff6e3,transparent),radial-gradient(ellipse 20% 18% at 0% 99%,#fff4e4,transparent),radial-gradient(ellipse 18% 16% at 97% 98%,#fff2dc,transparent)}
+.mistWorld:after{z-index:3;top:80%;background:radial-gradient(ellipse 18% 38% at 28% 115%,#fff7ed 60%,transparent),radial-gradient(ellipse 10% 48% at 87% 116%,#fff6eb 53%,transparent),radial-gradient(ellipse 19% 70% at 101% 110%,#fff4e6 50%,transparent);filter:blur(7px)}
+.mistSpark{position:absolute;z-index:2;aspect-ratio:1;filter:drop-shadow(0 0 7px #ffbe53);animation:starBreath 4.8s ease-in-out infinite alternate}
+.mistSpark:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,60% 37%,100% 50%,60% 60%,50% 100%,39% 60%,0 50%,39% 38%);background:#fffef1}
+.starRiver{position:absolute;left:0;bottom:0;width:100%;height:30%;z-index:2}
+.riverLines{width:100%;height:100%;fill:none;stroke:#fffee5;stroke-width:1.8;filter:drop-shadow(0 0 3px #ffad31);overflow:visible}
+.shineRibbon{filter:blur(6px)}
+.honeyStar{position:absolute;translate:-50% -50%;overflow:visible;filter:drop-shadow(0 0 4px #ffab20) drop-shadow(0 0 10px #ffda81);animation:starBreath 3.8s ease-in-out infinite alternate}
+@keyframes starBreath{from{opacity:.65;transform:scale(.78) rotate(-6deg)}to{opacity:1;transform:scale(1.08) rotate(5deg)}}
+@keyframes cloudTide{from{translate:0 -1.4%}to{translate:0 1.6%}}
+@media(max-width:720px){
+ #modal.islandOpen,.mistShelf{width:96vw;border-radius:26px;top:5dvh;height:82dvh}
+ #modal.islandOpen{--fog:9px}
+ #modal.islandOpen>.close{right:11px;margin-right:11px}
+ .mistShelf{filter:blur(6px);box-shadow:0 2dvh 4dvh -1dvh #90523666,0 0 16px #fff9eb}
+ .vapor{width:88%;height:75%;mask-image:linear-gradient(to right,#000 43%,transparent),linear-gradient(transparent,#000 20%,#000 88%,transparent);mask-composite:intersect}
+ .vapor img{width:420%}
+ .starRiver{height:17%}
+ .honeyStar{max-width:23px}
+ .mistSpark{max-width:13px}
+}
+@media(max-height:510px){
+ #modal.islandOpen,.mistShelf{top:3dvh;height:86dvh}
+ .starRiver{height:18%}
+ .honeyStar{max-width:16px}
+}
+body:has(.skyStopped) .mistWorld *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mistWorld *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -958,6 +1006,18 @@ function starLane(){
   '<g class="farPath">'+glints[3]+'<path class="lightWalk lastLight" fill="none" stroke="#fffdea" stroke-width="4" stroke-linecap="round" pathLength="1000" d="M1410 593 C1401 563 1480 555 1556 543 C1720 528 1748 511 1645 490 Q1396 455 1659 451"/></g>'+
   seeds.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><g class="skySeed" style="--duration:'+(4+i%5*.68)+'s;--phase:-'+(i*1.37).toFixed(2)+'s"><circle r="16" fill="url(#sunMist)"/><circle r="'+(i%3+1.5)+'" fill="#fffde4"/></g></g>').join('')+'</svg>'
 }
+function islandHorizon(){
+ const cloud=side=>'<div class="vapor '+side+'">'+(d.coverDemo?'<img alt="" src="'+esc(d.cover)+'">':'')+'</div>'
+ const gleams=[[4,42,19],[10,20,11],[15,67,26],[19,82,12],[25,5,18],[38,3,11],[58,5,16],[79,6,10],[86,28,21],[94,15,14],[96,53,24],[90,72,11],[6,76,10],[74,90,13],[42,94,14]]
+ const rays=gleams.map(([x,y,s],i)=>'<i class="mistSpark" style="left:'+x+'%;top:'+y+'%;width:'+s+'px;animation-delay:-'+i*.78+'s"></i>').join('')
+ const glints=[[10,62,30],[29,76,20],[52,81,35],[76,65,24],[91,39,37]]
+ const beads=glints.map(([x,y,s],i)=>'<svg class="honeyStar" style="left:'+x+'%;top:'+y+'%;width:'+s+'px;animation-delay:-'+i*1.38+'s" viewBox="0 0 48 48"><path stroke="#fffce3" stroke-width="2" fill="url(#honeyLight)" d="M20 6Q24 -1 28 6L33 16 43 18Q50 19 44 25L37 32 38 42Q39 48 33 45L24 40 15 45Q8 48 10 41L11 32 4 25Q-1 19 6 18L15 16Z"/></svg>').join('')
+ return '<div class="mistWorld" aria-hidden="true">'+cloud('west')+cloud('east')+
+ '<div class="mistShelf"></div>'+rays+
+ '<div class="starRiver"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="riverLines"><defs><radialGradient id="honeyLight" cx=".32" cy=".25" r=".83"><stop stop-color="#fffbe4"/><stop offset=".55" stop-color="#ffdf82"/><stop offset="1" stop-color="#efa246"/></radialGradient><path id="goldRibbon" vector-effect="non-scaling-stroke" d="M-20 86 C145 24 191 99 425 83 S624 91 760 65 S900 49 1030 -7"/></defs>'+
+ '<use href="#goldRibbon" stroke="#ffb94e" stroke-width="12" class="shineRibbon"/><use href="#goldRibbon" y="-3.5"/><use href="#goldRibbon" y="3.5"/><use href="#goldRibbon" stroke-width="1" stroke-dasharray="1 4"/></svg>'+beads+'</div></div>'
+}
+
 function skyScene(){
  const pic='<img class="heroPic" alt="'+esc(d.name)+' · 星光小径与云上小屋" src="'+esc(d.cover)+'" fetchpriority="high">'
  if(!d.coverDemo)return pic
@@ -969,6 +1029,7 @@ function skyScene(){
 function render(){
 document.title=d.name+' · IP 设计作品集'
 root.innerHTML=header()+'<main><section id="home" class="hero islandView'+(skyPaused?' skyStopped':'')+'">'+skyScene()+'<div class="wrap"><div class="intro"><div class="english">'+star+esc(d.english)+'</div><h1 class="'+(Array.from(d.name).length>7?'long':'')+'">'+esc(d.name)+'<svg aria-hidden="true" class="streak" viewBox="0 0 320 26"><path d="M5 21Q160-12 313 10Q225 7 19 24Z" fill="#f5b545"/><path d="M50 24Q161 9 291 13" fill="none" stroke="#ffc553" stroke-width="3"/></svg></h1><p>'+esc(d.intro)+'</p><div class="row"><a class="pill" href="#mood">'+icon('compass')+'探索角色</a>'+btn('story',icon('book')+'世界观手记','link')+'</div></div></div></section><section class="section mood" id="mood">'+mood()+'</section><section id="ip-gallery" class="section wrap extensions">'+extensionSection()+'</section><section class="section" id="goods"><div class="wrap works">'+heading('文创衍生设计','Merchandise',star)+works('goods')+flashFeature()+'</div></section><section id="film" class="section works wrap">'+heading('IP 动画','Animation',flower)+works('movies')+'</section>'+craftSection()+'<section id="about"><div class="wrap"><div class="methods">'+d.methods.map((v,i)=>'<div><h3>'+['IP 原创设计','IP 世界观构建','IP 商业化开发'][i]+'</h3><p>'+esc(v)+'</p></div>').join('')+'</div></div><div class="farewell"><img class="endPic" alt="花瓣上读书的女孩与小蓝鸟" loading="lazy" src="'+esc(d.ending)+'"><div class="closingWords"><h2>关于我</h2><p>'+esc(d.about)+'</p>'+contactBlock()+(d.email?'<a href="mailto:'+esc(d.email)+'" class="pill mail">'+icon('mail')+esc(d.email)+'</a>':'')+'</div></div></section></main><footer><div class="bar wrap"><div>'+esc(d.author)+'　/　IP 设计作品集</div>'+(d.coverDemo||d.endingDemo||d.cards.some(x=>x.demo||x.draft)||[...d.goods,...d.movies].some(x=>x.demo)?'<span class="note">'+(d.coverDemo&&d.endingDemo?'首页与尾页插画为 AI 预览图':d.coverDemo?'首页插画为 AI 预览图':d.endingDemo?'尾页插画为 AI 预览图':'部分项目含 AI 预览图')+'</span>':'')+'<a href="#home">回到首页</a></div></footer>'
+root.insertAdjacentHTML('beforeend',islandHorizon())
 observeSky?.disconnect();if(d.coverDemo)observeSky?.observe($('home'))
 const players=$('film').querySelectorAll('video')
 players.forEach(v=>v.addEventListener('play',()=>players.forEach(other=>{if(other!==v&&!other.paused)other.pause()})))
@@ -1008,6 +1069,7 @@ function card(i,album=false){
    const tiles=items.map((m,j)=>'<button type="button" class="ipTile" data-a="inspect:'+i+':'+j+'"><span class="ipThumb">'+(m.type==='angelboard'?angelSheet(m):img(m.src,m.caption))+'</span><span class="ipCaption">'+esc(m.caption)+'</span>'+(m.demo?'<span class="ipSource">AI 预览图</span>':'')+'</button>').join('')
    show('','<div class="pad ipAlbum"><div class="ipIntro"><h2>'+esc(c.name)+'</h2>'+edit+'</div><div class="ipGrid"'+(items.length<3?' data-small="yes"':'')+'>'+tiles+'</div><div class="dnav">'+d.cards.map((x,j)=>btn('album:'+j,esc(x.name),j===i?'current':'')).join('')+'</div></div>')
  }else caseIntro(i)
+ dlg.classList.add('islandOpen')
  dlg.querySelector('.pad').insertAdjacentHTML('beforebegin',switcher)
  dlg.setAttribute('aria-label',c.name+(album?' IP 图库':'案例介绍'))
  dlg.scrollTop=0
