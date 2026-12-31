@@ -533,9 +533,47 @@ dialog{padding:0;border:0;background:var(--page);color:var(--ink);border-radius:
 .moonGift.flashDetail{grid-template-columns:1fr 1.1fr;gap:6%}
 .moonGift .flashPhoto .icon{bottom:10px;right:10px}
 
-#handmade{background:#f8eee0}
-#handmade .sectionTitle{margin-bottom:clamp(22px,2.4vw,36px)}
-#handmade article+article{border-top:1px dashed #c4a98d;margin-top:40px;padding-top:40px}
+#handmade{background:#f8eee0;padding:clamp(28px,2.5vw,40px) 0}
+#handmade .sectionTitle{margin-bottom:20px;gap:9px}
+#handmade .sectionTitle svg{width:32px;height:32px}
+#handmade .sectionTitle h2{font-size:clamp(25px,2.25vw,34px)}
+#handmade .sectionTitle .english{font-size:22px}
+.craftShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 5%}
+.craftShelf article{display:grid;grid-template-columns:44% 1fr;gap:5%;align-items:center}
+.craftShelf .clothPic{border-radius:14px}
+.craftShelf .clothPic:before{inset:6px;border-radius:10px;border-width:1px}
+.craftShelf .clothPic .icon{width:30px;height:30px;right:10px;bottom:10px;font-size:13px}
+.craftMini .stitchNum{font-size:13px;gap:10px}
+.craftMini .stitchNum span{font-size:23px}
+.craftMini h3{font-size:clamp(18px,1.55vw,24px);line-height:1.4;color:#563728;margin:10px 0 6px}
+#leaf-wristlet h3{color:#3e482a}
+.craftMini p{font-size:14px;line-height:1.6;color:#655d50;text-wrap:pretty}
+.craftMore{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--green);font-size:14px;font-weight:600;margin-top:8px}
+.craftMore span{font-size:19px;transition:transform .2s}
+.craftMore:is(:hover,:focus-visible) span{transform:translateX(4px)}
+.craftMore:is(:hover,:focus-visible){color:#944d27}
+#handmade .note{font-size:12px;color:#756451;margin-top:14px}
+.craftModal .pad{padding-top:54px}
+@media(max-width:980px){
+ .craftShelf{gap:22px 4%}
+ .craftShelf article{grid-template-columns:43% 1fr;gap:4%}
+ .craftMini h3{font-size:16px;margin:5px 0}
+ .craftMini p,.craftMore{font-size:13px}
+ .craftMore{margin-top:0}
+}
+@media(max-width:760px){
+ #handmade.section{padding:24px 0!important}
+ #handmade .sectionTitle{margin-bottom:15px}
+ .craftShelf{grid-template-columns:minmax(0,1fr);gap:16px}
+ .craftShelf article{grid-template-columns:min(40%,166px) minmax(0,1fr);gap:5%}
+ .craftShelf article+article{border-top:1px dashed #c4a98d;padding-top:16px}
+ .craftMini h3{font-size:clamp(16px,4.5vw,20px);margin:6px 0 4px}
+ .craftShelf .clothPic .icon{width:25px;height:25px;bottom:8px;right:8px;font-size:11px}
+ .craftMini .stitchNum{font-size:12px}
+ .craftMini .stitchNum span{font-size:21px}
+ .craftModal .clothPic{width:min(100%,300px);margin:auto}
+ .craftModal .sewing{gap:14px}
+}
 .sewing{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:6%;align-items:center}
 .clothPic{position:relative;cursor:zoom-in;isolation:isolate;border-radius:20px;overflow:hidden;background:#fff}
 .clothPic:before{content:'';position:absolute;inset:9px;border:1.5px dashed #668a9a70;border-radius:14px;pointer-events:none}
@@ -853,15 +891,27 @@ function extensionSection(){
 }
 function craftSection(){
  const thread='<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(18 24 24)"><rect x="12" y="6" width="24" height="36" rx="4" fill="#ffcd75"/><rect x="10" y="11" width="28" height="26" rx="5" fill="#dc7951"/><path d="M15 17l18-2m-18 8 18-2m-18 8 18-2m-18 7 18-2" stroke="#ffc4a0" stroke-width="2" stroke-linecap="round"/></g><path d="M32 32q15 4 12 10t-7-1q-1-4 9-6" fill="none" stroke="#ce6943" stroke-width="2" stroke-linecap="round"/></svg>'
- return '<section class="section" id="handmade"><div class="wrap">'+heading('奇想手作铺','Handmade Lab',thread)+d.crafts.map((a,i)=>{
-  const details=[['面料',a.fabric],['结构',a.construction]].filter(([,v])=>v)
-  return '<article'+(a.project==='leaf-wristlet'?' id="leaf-wristlet"':'')+'><div class="sewing">'+
-    '<button class="clothPic" data-a="zoom:crafts:'+i+'" aria-label="放大'+esc(a.name)+'"><img loading="lazy" src="'+esc(a.src)+'" alt="'+esc(a.name)+'"><span class="icon">'+icon('zoom')+'</span></button>'+
+ const items=d.crafts.map((a,i)=>{
+  const label=a.headline||a.fabric
+  return '<article'+(a.project==='leaf-wristlet'?' id="leaf-wristlet"':'')+'>'+craftImage(a,i)+
+   '<div class="craftMini"><div class="stitchNum"><span class="english">No. '+String(i+1).padStart(2,'0')+'</span>个人手作</div><h3>'+esc(a.name)+'</h3>'+
+   (label?'<p>'+esc(label)+'</p>':'')+'<button type="button" class="craftMore" data-a="craft:'+i+'" aria-label="查看'+esc(a.name)+'的手作细节">查看细节<span aria-hidden="true"> →</span></button></div></article>'
+ }).join('')
+ return '<section class="section" id="handmade"><div class="wrap">'+heading('奇想手作铺','Handmade Lab',thread)+'<div class="craftShelf">'+items+'</div>'+
+ (d.crafts.some(a=>a.demo)?tag((d.crafts.every(a=>a.demo)?'':'部分')+'手作图片为 AI 预览图，参考手作原图生成。'):'')+'</div></section>'
+}
+function craftImage(a,i){
+ return '<button class="clothPic" data-a="zoom:crafts:'+i+'" aria-label="放大'+esc(a.name)+'"><img loading="lazy" src="'+esc(a.src)+'" alt="'+esc(a.name)+'"><span class="icon">'+icon('zoom')+'</span></button>'
+}
+function craftDetail(i){
+ const a=d.crafts[i]
+ const details=[['面料',a.fabric],['结构',a.construction]].filter(([,v])=>v)
+ show('craftModal','<article class="pad"><div class="sewing">'+craftImage(a,i)+
     '<div class="clothText"><div class="stitchNum"><span class="english">No. '+String(i+1).padStart(2,'0')+'</span>个人设计与制作</div><h3>'+esc(a.name)+(a.headline?'<span class="clothHeadline">'+esc(a.headline)+'</span>':'')+'</h3><p>'+esc(a.desc)+'</p>'+
     (details.length?'<dl>'+details.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>':'')+
     (a.demo||a.credit?tag((a.demo?'AI 预览图，参考手作原图生成。':'')+esc(a.credit)):'')+'</div></div>'+
-    (a.more.length?extras('crafts',i):'')+'</article>'
- }).join('')+'</div></section>'
+    (a.more.length?extras('crafts',i):'')+'</article>')
+ dlg.setAttribute('aria-label',a.name+' · 手作细节')
 }
 
 function contactBlock(){
@@ -1025,6 +1075,7 @@ if(a==='album'||a==='card'){
  if(inBar)dlg.querySelector('.caseTabs [aria-pressed=true]').focus({preventScroll:true})
  return
 }
+if(a==='craft')return craftDetail(+k)
 if(a==='contact')return show('contactDialog','<div><h2>微信联系</h2>'+img(d.contactQR,'个人微信二维码')+'<p>用微信扫一扫，添加我为好友</p></div>')
 if(a==='exfilter'){
  selectionIP=Number(k);showAllIP=false
